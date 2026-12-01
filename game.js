@@ -24,6 +24,8 @@ let blocks = [];
 let particles = [];
 let stars = [];
 let floaters = [];
+let combo = 0;
+let comboTimer = 0;
 let score = 0;
 let level = 1;
 let prevLevel = 1;
@@ -95,6 +97,8 @@ player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 blocks = [];
 particles = [];
 floaters = [];
+combo = 0;
+comboTimer = 0;
 score = 0;
 level = 1;
 prevLevel = 1;
@@ -199,13 +203,20 @@ if (!b.counted && b.y > PLAYER_Y + PLAYER_H) {
 b.counted = true;
 const dx = Math.max(player.x - (b.x + b.size), b.x - (player.x + PLAYER_W));
 if (dx < 40) {
-score += 25;
-floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+25", life: 1 });
+combo += 1;
+comboTimer = 180;
+const bonus = 25 * combo;
+score += bonus;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+" + bonus + (combo > 1 ? " x" + combo : ""), life: 1 });
 beep(990, 0.07, "sine");
 }
 }
 }
 
+if (comboTimer > 0) {
+comboTimer -= 1;
+if (comboTimer === 0) combo = 0;
+}
 score++;
 scoreEl.textContent = score;
 const m = Math.floor(score / 200);
