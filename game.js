@@ -114,6 +114,7 @@ let waves = 0;
 let nearMiss = 0;
 let orbsCollected = 0;
 let shield = false;
+let invulnUntil = 0;
 let countdown = 0;
 let doubleUntil = 0;
 let slowUntil = 0;
@@ -360,7 +361,7 @@ particles = particles.filter((p) => p.life > 0);
 
 function updateStars() {
 for (const st of stars) {
-st.y += st.v;
+st.y += st.v * (0.6 + level * 0.15);
 if (st.y > H) {
 st.y = 0;
 st.x = rand(0, W);
@@ -471,10 +472,15 @@ burst(b.x, PLAYER_Y, "#19e3ff");
 b.y = H + 999;
 } else if (shield) {
 shield = false;
+invulnUntil = performance.now() + 1500;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 60, text: "SHIELD LOST", life: 1.2 });
 shake = Math.max(shake, 14);
 beep(180, 0.25, "sawtooth");
 b.y = H + 999;
+} else if (performance.now() < invulnUntil) {
+b.y = H + 999;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "GRACE!", life: 0.8 });
+beep(880, 0.1, "triangle");
 } else {
 endGame();
 return;
@@ -487,6 +493,10 @@ const dx = Math.max(player.x - (b.x + b.size), b.x - (player.x + PLAYER_W));
 if (dx < 40) {
 combo += 1;
 comboTimer = 180;
+if (combo % 5 === 0) {
+floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "COMBO x" + combo + "!", life: 1.4 });
+beep(1560, 0.2, "square");
+}
 maxCombo = Math.max(maxCombo, combo);
 const bonus = 25 * combo;
 score += bonus;
