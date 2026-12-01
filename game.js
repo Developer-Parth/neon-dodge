@@ -48,6 +48,7 @@ nameInput.maxLength = 12;
 const saveBtn = document.createElement("button");
 saveBtn.id = "saveBtn";
 saveBtn.textContent = "Save score";
+try { nameInput.value = localStorage.getItem("pname") || ""; } catch (e) {}
 nameRow.appendChild(nameInput);
 nameRow.appendChild(saveBtn);
 overlay.appendChild(nameRow);
@@ -79,6 +80,7 @@ board.innerHTML = html;
 }
 saveBtn.addEventListener("click", function () {
 const n = (nameInput.value || "Player").trim().slice(0, 12) || "Player";
+localStorage.setItem("pname", n);
 scores.push({ n: n, s: score, d: diffName });
 scores.sort(function (a, b2) {
 return b2.s - a.s;
@@ -113,6 +115,7 @@ let stars = [];
 let floaters = [];
 let combo = 0;
 let wrapOn = false;
+try { wrapOn = localStorage.getItem("wrap") === "1"; } catch (e) {}
 let comboTimer = 0;
 let bestComboBeaten = false;
 let score = 0;
@@ -236,6 +239,7 @@ paused = !paused;
 }
 if (e.key === "x" || e.key === "X") {
 wrapOn = !wrapOn;
+localStorage.setItem("wrap", wrapOn ? "1" : "0");
 beep(wrapOn ? 700 : 400, 0.08);
 }
 if (e.key === "m" || e.key === "M") {
@@ -973,6 +977,7 @@ ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 ctx.fillText("Time " + survived + "s", W - 160, 20);
 ctx.fillText("Best " + best, W - 160, 40);
+if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); }
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
