@@ -112,6 +112,7 @@ let shake = 0;
 let dodged = 0;
 let waves = 0;
 let nearMiss = 0;
+let nmStreak = 0;
 let orbsCollected = 0;
 let shield = false;
 let invulnUntil = 0;
@@ -540,8 +541,10 @@ beep(990, 0.07, "sine");
 }
 if (dx < 8) {
 nearMiss += 1;
-score += 50;
-floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 50, text: "NEAR MISS! +50", life: 1 });
+nmStreak += 1;
+const nmBonus = 50 * nmStreak;
+score += nmBonus;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 50, text: nmStreak > 1 ? "NEAR MISS x" + nmStreak + "! +" + nmBonus : "NEAR MISS! +50", life: 1 });
 shake = Math.max(shake, 8);
 beep(1320, 0.12, "square");
 }
@@ -550,7 +553,7 @@ beep(1320, 0.12, "square");
 
 if (comboTimer > 0) {
 comboTimer -= 1;
-if (comboTimer === 0) combo = 0;
+if (comboTimer === 0) { combo = 0; nmStreak = 0; }
 }
 score += Date.now() < doubleUntil ? 2 : 1;
 survived = Math.floor((Date.now() - startTime) / 1000);
@@ -587,6 +590,9 @@ overlay.style.display = "flex";
 
 function draw() {
 ctx.clearRect(0, 0, W, H);
+const TINTS = ["rgba(25, 227, 255, 0.03)", "rgba(255, 90, 208, 0.03)", "rgba(125, 255, 90, 0.03)", "rgba(255, 177, 77, 0.03)", "rgba(178, 107, 255, 0.03)"];
+ctx.fillStyle = TINTS[(level - 1) % TINTS.length];
+ctx.fillRect(0, 0, W, H);
 ctx.save();
 if (shake > 0) {
 ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
@@ -695,7 +701,7 @@ ctx.textAlign = "left";
 if (combo > 1 && comboTimer > 0) {
 ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
 ctx.fillRect(W - 110, 26, 100, 6);
-ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : "#4de3ff";
+ctx.fillStyle = comboTimer < 60 && Math.floor(frame / 10) % 2 === 0 ? "#ff3355" : combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : "#4de3ff";
 ctx.fillRect(W - 110, 26, 100 * (comboTimer / 180), 6);
 }
 if (lvlFlash > 0) {
