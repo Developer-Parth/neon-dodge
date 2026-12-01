@@ -13,6 +13,12 @@ const PLAYER_Y = H - 40;
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
+const BLOCK_TYPES = [
+{ color: "#ff3860", speedMul: 1 },
+{ color: "#ff9f1a", speedMul: 1.35 },
+{ color: "#f7d354", speedMul: 0.8 },
+];
+
 let player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 let blocks = [];
 let particles = [];
@@ -26,6 +32,7 @@ let running = false;
 let paused = false;
 let frame = 0;
 let spawnEvery = 18;
+let flash = 0;
 let audioCtx = null;
 
 for (let i = 0; i < 70; i++) {
@@ -92,6 +99,7 @@ prevLevel = 1;
 milestone = 0;
 frame = 0;
 spawnEvery = 18;
+flash = 0;
 running = true;
 paused = false;
 overlay.style.display = "none";
@@ -99,11 +107,13 @@ overlay.style.display = "none";
 
 function spawn() {
 const size = rand(18, 34);
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
 blocks.push({
 x: rand(0, W - size),
 y: -size,
 size: size,
-speed: (2 + Math.random() * 2) * (1 + (level - 1) * 0.12),
+color: type.color,
+speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12),
 });
 }
 
@@ -189,6 +199,7 @@ function endGame() {
 running = false;
 paused = false;
 explode();
+flash = 1;
 beep(140, 0.5, "sawtooth");
 if (score > best) {
 best = score;
@@ -212,8 +223,9 @@ ctx.fillStyle = "#ff3860";
 if (running) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
 }
-ctx.shadowColor = "#ff3860";
 for (const b of blocks) {
+ctx.shadowColor = b.color;
+ctx.fillStyle = b.color;
 ctx.fillRect(b.x, b.y, b.size, b.size);
 }
 ctx.shadowBlur = 0;
@@ -223,6 +235,11 @@ ctx.fillStyle = "#ff3860";
 ctx.fillRect(p.x, p.y, 4, 4);
 }
 ctx.globalAlpha = 1;
+if (flash > 0) {
+ctx.fillStyle = "rgba(255, 56, 96, " + (flash * 0.35) + ")";
+ctx.fillRect(0, 0, W, H);
+flash -= 0.03;
+}
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level, 10, 20);
