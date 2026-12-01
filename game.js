@@ -16,6 +16,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 let player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 let blocks = [];
 let particles = [];
+let stars = [];
 let score = 0;
 let level = 1;
 let prevLevel = 1;
@@ -26,6 +27,10 @@ let paused = false;
 let frame = 0;
 let spawnEvery = 18;
 let audioCtx = null;
+
+for (let i = 0; i < 70; i++) {
+stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
+}
 
 bestEl.textContent = best;
 
@@ -127,6 +132,16 @@ p.life -= 0.02;
 particles = particles.filter((p) => p.life > 0);
 }
 
+function updateStars() {
+for (const st of stars) {
+st.y += st.v;
+if (st.y > H) {
+st.y = 0;
+st.x = rand(0, W);
+}
+}
+}
+
 function update() {
 frame++;
 if (frame % spawnEvery === 0) spawn();
@@ -188,6 +203,10 @@ overlay.style.display = "flex";
 
 function draw() {
 ctx.clearRect(0, 0, W, H);
+ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
+for (const st of stars) {
+ctx.fillRect(st.x, st.y, st.s, st.s);
+}
 ctx.shadowBlur = 12;
 ctx.fillStyle = "#ff3860";
 if (running) {
@@ -217,6 +236,7 @@ ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
 function loop() {
 if (running && !paused) update();
 updateParticles();
+updateStars();
 draw();
 requestAnimationFrame(loop);
 }
