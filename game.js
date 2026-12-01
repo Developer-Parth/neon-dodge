@@ -11,7 +11,7 @@ let diffName = "normal";
 const diffRow = document.createElement("div");
 diffRow.id = "diffRow";
 const diffStyle = document.createElement("style");
-diffStyle.textContent = "#diffRow{display:flex;gap:8px}.diffBtn{padding:6px 14px;font-size:14px;color:#9fd8e8;background:transparent;border:1px solid #19e3ff;border-radius:6px;cursor:pointer}.diffBtn.sel{color:#05050a;background:#19e3ff}";
+diffStyle.textContent = "#diffRow{display:flex;gap:8px}.diffBtn{padding:6px 14px;font-size:14px;color:#9fd8e8;background:transparent;border:1px solid #19e3ff;border-radius:6px;cursor:pointer}.diffBtn.sel{color:#05050a;background:#19e3ff}#nameRow{display:none;gap:8px}#nameInput{padding:8px 12px;font-size:14px;color:#e8f6ff;background:#0a0a12;border:1px solid #19e3ff;border-radius:6px;width:150px}#saveBtn{padding:8px 14px;font-size:14px;color:#05050a;background:#19e3ff;border:none;border-radius:6px;cursor:pointer}#board{font-size:14px;color:#9fd8e8;text-align:center;line-height:1.6}";
 document.head.appendChild(diffStyle);
 ["easy", "normal", "hard"].forEach(function (name) {
 const b = document.createElement("button");
@@ -27,6 +27,48 @@ b.classList.add("sel");
 diffRow.appendChild(b);
 });
 overlay.insertBefore(diffRow, startBtn);
+const nameRow = document.createElement("div");
+nameRow.id = "nameRow";
+const nameInput = document.createElement("input");
+nameInput.id = "nameInput";
+nameInput.placeholder = "Your name";
+nameInput.maxLength = 12;
+const saveBtn = document.createElement("button");
+saveBtn.id = "saveBtn";
+saveBtn.textContent = "Save score";
+nameRow.appendChild(nameInput);
+nameRow.appendChild(saveBtn);
+overlay.appendChild(nameRow);
+const board = document.createElement("div");
+board.id = "board";
+overlay.appendChild(board);
+let scores = [];
+try {
+scores = JSON.parse(localStorage.getItem("scores") || "[]");
+} catch (e) {}
+function renderBoard() {
+if (!scores.length) {
+board.innerHTML = "";
+return;
+}
+let html = "Top scores<br>";
+scores.slice(0, 5).forEach(function (s, i) {
+html += (i + 1) + ". " + s.n + " - " + s.s + " (" + s.d + ")<br>";
+});
+board.innerHTML = html;
+}
+saveBtn.addEventListener("click", function () {
+const n = (nameInput.value || "Player").trim().slice(0, 12) || "Player";
+scores.push({ n: n, s: score, d: diffName });
+scores.sort(function (a, b2) {
+return b2.s - a.s;
+});
+scores = scores.slice(0, 10);
+localStorage.setItem("scores", JSON.stringify(scores));
+renderBoard();
+nameRow.style.display = "none";
+});
+renderBoard();
 
 const W = canvas.width;
 const H = canvas.height;
@@ -138,6 +180,7 @@ maxCombo = 0;
 startTime = Date.now();
 running = true;
 paused = false;
+nameRow.style.display = "none";
 overlay.style.display = "none";
 }
 
@@ -292,6 +335,8 @@ bestEl.textContent = best;
 overlay.querySelector("h1").textContent = "Game Over";
 const secs = Math.floor((Date.now() - startTime) / 1000);
 overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo;
+nameInput.value = "";
+nameRow.style.display = score > 0 ? "flex" : "none";
 startBtn.textContent = "Restart";
 overlay.style.display = "flex";
 }
