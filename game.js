@@ -108,6 +108,7 @@ let level = 1;
 let prevLevel = 1;
 let milestone = 0;
 let best = Number(localStorage.getItem("best") || 0);
+let sessionBest = 0;
 let totalGames = Number(localStorage.getItem("totalGames") || 0);
 let totalDodges = Number(localStorage.getItem("totalDodges") || 0);
 let running = false;
@@ -694,6 +695,7 @@ lvlFlash = 1;
 shake = 22;
 totalGames += 1;
 totalDodges += dodged;
+if (score > sessionBest) sessionBest = score;
 localStorage.setItem("totalGames", String(totalGames));
 localStorage.setItem("totalDodges", String(totalDodges));
 renderStatsLine();
@@ -839,6 +841,9 @@ if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
 ctx.fillText("Best combo x" + bestCombo, 10, 60);
+if (sessionBest > 0) {
+ctx.fillText("Session best " + sessionBest, 10, 80);
+}
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
 }
