@@ -97,6 +97,7 @@ let floaters = [];
 let combo = 0;
 let comboTimer = 0;
 let score = 0;
+const PLAYER_COLORS = ["#ff3860", "#ff9f1a", "#f7d354", "#4dff88", "#19e3ff", "#b26bff"];
 let level = 1;
 let prevLevel = 1;
 let milestone = 0;
@@ -109,6 +110,7 @@ let flash = 0;
 let shake = 0;
 let dodged = 0;
 let nearMiss = 0;
+let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
 let audioCtx = null;
@@ -197,6 +199,7 @@ spawnEvery = 18;
 flash = 0;
 dodged = 0;
 nearMiss = 0;
+survived = 0;
 maxCombo = 0;
 startTime = Date.now();
 running = true;
@@ -346,6 +349,7 @@ comboTimer -= 1;
 if (comboTimer === 0) combo = 0;
 }
 score++;
+survived = Math.floor((Date.now() - startTime) / 1000);
 scoreEl.textContent = score;
 const m = Math.floor(score / 200);
 if (m > milestone) {
@@ -389,7 +393,7 @@ for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
 ctx.shadowBlur = 12;
-ctx.fillStyle = "#ff3860";
+ctx.fillStyle = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 if (running) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
 }
@@ -420,6 +424,7 @@ flash -= 0.03;
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level + " - " + diffName, 10, 20);
+ctx.fillText("Time " + survived + "s", W - 70, 20);
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
