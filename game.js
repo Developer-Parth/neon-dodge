@@ -15,11 +15,14 @@ const rand = (a, b) => a + Math.random() * (b - a);
 
 let player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 let blocks = [];
+let particles = [];
 let score = 0;
 let level = 1;
 let prevLevel = 1;
+let milestone = 0;
 let best = Number(localStorage.getItem("best") || 0);
 let running = false;
+let paused = false;
 let frame = 0;
 let spawnEvery = 18;
 let audioCtx = null;
@@ -54,6 +57,9 @@ window.addEventListener("keydown", (e) => {
 if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.preventDefault();
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
 if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+if ((e.key === "p" || e.key === "P") && running) {
+paused = !paused;
+}
 });
 window.addEventListener("keyup", (e) => {
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
@@ -74,14 +80,16 @@ function startGame() {
 initAudio();
 player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 blocks = [];
+particles = [];
 score = 0;
 level = 1;
 prevLevel = 1;
+milestone = 0;
 frame = 0;
 spawnEvery = 18;
 running = true;
+paused = false;
 overlay.style.display = "none";
-requestAnimationFrame(loop);
 }
 
 function spawn() {
@@ -92,6 +100,31 @@ y: -size,
 size: size,
 speed: (2 + Math.random() * 2) * (1 + (level - 1) * 0.12),
 });
+}
+
+function explode() {
+const cx = player.x + PLAYER_W / 2;
+for (let i = 0; i < 40; i++) {
+const a = Math.random() * Math.PI * 2;
+const s = rand(1, 5);
+particles.push({
+x: cx,
+y: PLAYER_Y,
+vx: Math.cos(a) * s,
+vy: Math.sin(a) * s - 1,
+life: 1,
+});
+}
+}
+
+function updateParticles() {
+for (const p of particles) {
+p.x += p.vx;
+p.y += p.vy;
+p.vy += 0.08;
+p.life -= 0.02;
+}
+particles = particles.filter((p) => p.life > 0);
 }
 
 function update() {
@@ -130,10 +163,17 @@ return;
 
 score++;
 scoreEl.textContent = score;
+const m = Math.floor(score / 200);
+if (m > milestone) {
+milestone = m;
+beep(660, 0.1, "triangle");
+}
 }
 
 function endGame() {
 running = false;
+paused = false;
+explode();
 beep(140, 0.5, "sawtooth");
 if (score > best) {
 best = score;
@@ -150,22 +190,36 @@ function draw() {
 ctx.clearRect(0, 0, W, H);
 ctx.shadowBlur = 12;
 ctx.fillStyle = "#ff3860";
+if (running) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
+}
 ctx.shadowColor = "#ff3860";
 for (const b of blocks) {
 ctx.fillRect(b.x, b.y, b.size, b.size);
 }
 ctx.shadowBlur = 0;
+for (const p of particles) {
+ctx.globalAlpha = Math.max(0, p.life);
+ctx.fillStyle = "#ff3860";
+ctx.fillRect(p.x, p.y, 4, 4);
+}
+ctx.globalAlpha = 1;
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level, 10, 20);
+if (paused && running) {
+ctx.fillStyle = "#ffffff";
+ctx.font = "28px sans-serif";
+ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
+}
 }
 
 function loop() {
-if (!running) return;
-update();
+if (running && !paused) update();
+updateParticles();
 draw();
 requestAnimationFrame(loop);
 }
 
 startBtn.addEventListener("click", startGame);
+requestAnimationFrame(loop);
