@@ -564,6 +564,18 @@ speed: 2.6 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 }
 beep(640, 0.12, "triangle");
 }
+function spawnFunnel() {
+waves += 1;
+const gapX = 120 + Math.random() * (W - 240);
+floaters.push({ x: W / 2 - 40, y: 120, text: "FUNNEL!", life: 1.2 });
+for (let i = 0; i < 8; i++) {
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+const sp = 2.5 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult;
+blocks.push({ x: gapX - 60 - i * 46, y: -24 - i * 60, size: 24, color: type.color, counted: false, speed: sp });
+blocks.push({ x: gapX + 60 + i * 46, y: -24 - i * 60, size: 24, color: type.color, counted: false, speed: sp });
+}
+beep(560, 0.12, "triangle");
+}
 
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
@@ -640,6 +652,7 @@ if (frame % 5700 === 2850) spawnGrid();
 if (frame % 6300 === 3150) spawnRain();
 if (frame % 6600 === 3300) spawnCross();
 if (frame % 7200 === 3600) spawnSine();
+if (frame % 7800 === 3900) spawnFunnel();
 if (waves > 0 && waves % 10 === 0 && waves !== lastMilestone) {
 lastMilestone = waves;
 floaters.push({ x: W / 2 - 60, y: 150, text: waves + " WAVES!", life: 1.5 });
