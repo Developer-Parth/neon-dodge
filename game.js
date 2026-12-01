@@ -119,6 +119,8 @@ let spawnEvery = 18;
 let flash = 0;
 let shake = 0;
 let dodged = 0;
+let waveClean = true;
+let lastWaveCheck = 0;
 let waves = 0;
 let nearMiss = 0;
 let nmStreak = 0;
@@ -269,6 +271,7 @@ survived = 0;
 lastSurvMs = 0;
 orbsCollected = 0;
 shield = false;
+waveClean = true; lastWaveCheck = waves;
 maxCombo = 0;
 startTime = Date.now();
 running = true;
@@ -477,6 +480,11 @@ floaters = floaters.filter((f) => f.life > 0);
 }
 
 function update() {
+if (waves !== lastWaveCheck) {
+if (lastWaveCheck > 0 && waveClean) { score += 50; floaters.push({ x: W / 2 - 80, y: 180, text: "PERFECT WAVE +50", life: 1.5 }); }
+waveClean = true;
+lastWaveCheck = waves;
+}
 if (countdown > 0) {
 countdown -= 1;
 if (countdown === 0) floaters.push({ x: W / 2 - 20, y: H / 2 - 80, text: "GO!", life: 1 });
@@ -604,6 +612,7 @@ b.y = H + 999;
 } else if (shield) {
 shield = false;
 invulnUntil = performance.now() + 1500;
+waveClean = false;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 60, text: "SHIELD LOST", life: 1.2 });
 shake = Math.max(shake, 14);
 beep(180, 0.25, "sawtooth");
