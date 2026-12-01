@@ -603,6 +603,7 @@ ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
+const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 ctx.fillStyle = "#8be9fd";
 for (let i = 0; i < trail.length; i++) {
 ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
@@ -611,7 +612,6 @@ ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 ctx.globalAlpha = 1;
 ctx.shadowBlur = 12;
-const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (running) {
 const blinkOff = performance.now() < invulnUntil && Math.floor(performance.now() / 120) % 2 === 0;
