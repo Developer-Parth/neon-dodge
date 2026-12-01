@@ -110,6 +110,7 @@ let flash = 0;
 let shake = 0;
 let dodged = 0;
 let nearMiss = 0;
+let orbsCollected = 0;
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -200,6 +201,7 @@ flash = 0;
 dodged = 0;
 nearMiss = 0;
 survived = 0;
+orbsCollected = 0;
 maxCombo = 0;
 startTime = Date.now();
 running = true;
@@ -321,6 +323,7 @@ b.y + b.size > PLAYER_Y
 ) {
 if (b.bonus) {
 score += 100;
+orbsCollected += 1;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "BONUS +100", life: 1 });
 beep(1560, 0.12, "triangle");
 b.y = H + 999;
@@ -382,7 +385,7 @@ bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
 const secs = Math.floor((Date.now() - startTime) / 1000);
-overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss;
+overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected;
 nameInput.value = "";
 nameRow.style.display = score > 0 ? "flex" : "none";
 startBtn.textContent = "Restart";
@@ -453,6 +456,8 @@ if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
 ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
+ctx.font = "16px sans-serif";
+ctx.fillText("Score " + score + "   Time " + survived + "s   Dodged " + dodged + "   Best combo x" + maxCombo, W / 2 - 150, H / 2 + 30);
 }
 ctx.restore();
 }
