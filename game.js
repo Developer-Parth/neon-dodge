@@ -126,6 +126,7 @@ let musicStep = 0;
 const MUSIC = [220, 0, 330, 0, 262, 0, 392, 0];
 let survived = 0;
 let maxCombo = 0;
+let bestCombo = Number(localStorage.getItem("bestCombo") || 0);
 let startTime = 0;
 let audioCtx = null;
 let muted = localStorage.getItem("muted") === "1";
@@ -333,6 +334,27 @@ speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(330, 0.12, "triangle");
 }
 
+function spawnColumns() {
+waves += 1;
+floaters.push({ x: W / 2 - 40, y: 120, text: "COLUMNS!", life: 1.2 });
+const cols = 3 + Math.floor(Math.random() * 3);
+for (let c = 0; c < cols; c++) {
+const cx = rand(30, W - 54);
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+for (let i = 0; i < 4; i++) {
+blocks.push({
+x: cx,
+y: -24 - i * 34,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.3 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+}
+beep(440, 0.12, "triangle");
+}
+
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
 particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
@@ -392,11 +414,12 @@ if (frame % spawnEvery === 0) spawn();
 if (frame % 900 === 450) spawnWave();
 if (frame % 1500 === 750) spawnV();
 if (frame % 2100 === 1050) spawnDiagonal();
+if (frame % 2400 === 1200) spawnColumns();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
 if (level > prevLevel) {
-beep(880, 0.15, "square");
+beep(660 + level * 60, 0.15, "square");
 lvlFlash = 1;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
 prevLevel = level;
@@ -505,6 +528,10 @@ floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "COMBO x" + combo + "!", lif
 beep(1560, 0.2, "square");
 }
 maxCombo = Math.max(maxCombo, combo);
+if (maxCombo > bestCombo) {
+bestCombo = maxCombo;
+localStorage.setItem("bestCombo", String(bestCombo));
+}
 const bonus = 25 * combo;
 score += bonus;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+" + bonus + (combo > 1 ? " x" + combo : ""), life: 1 });
@@ -640,6 +667,7 @@ ctx.fillText("Best " + best, W - 70, 40);
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
+ctx.fillText("Best combo x" + bestCombo, 10, 60);
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
 }
