@@ -21,12 +21,24 @@ b.addEventListener("click", function () {
 diffMult = DIFFS[name];
 diffName = name;
 const all = diffRow.querySelectorAll(".diffBtn");
+localStorage.setItem("diff", name);
 for (const x of all) x.classList.remove("sel");
 b.classList.add("sel");
 });
 diffRow.appendChild(b);
 });
 overlay.insertBefore(diffRow, startBtn);
+try {
+const savedDiff = localStorage.getItem("diff");
+if (savedDiff && DIFFS[savedDiff]) {
+diffMult = DIFFS[savedDiff];
+diffName = savedDiff;
+const allBtns = diffRow.querySelectorAll(".diffBtn");
+for (const x of allBtns) x.classList.remove("sel");
+const idx = ["easy", "normal", "hard"].indexOf(savedDiff);
+if (idx >= 0) allBtns[idx].classList.add("sel");
+}
+} catch (e) {}
 const nameRow = document.createElement("div");
 nameRow.id = "nameRow";
 const nameInput = document.createElement("input");
