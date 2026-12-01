@@ -249,6 +249,9 @@ localStorage.setItem("muted", muted ? "1" : "0");
 if (!running && e.key === "Enter" && document.activeElement !== nameInput) {
 startGame();
 }
+if (!running && (e.key === "r" || e.key === "R") && document.activeElement !== nameInput) {
+startGame();
+}
 });
 window.addEventListener("keyup", (e) => {
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
@@ -1122,6 +1125,8 @@ lvlFlash -= 0.04;
 ctx.fillText(muted ? "M: muted" : "M: sound", 10, H - 10);
 ctx.fillStyle = wrapOn ? "#7dff5a" : "rgba(139, 233, 253, 0.4)";
 ctx.fillText("X: wrap " + (wrapOn ? "on" : "off"), 110, H - 10);
+ctx.fillStyle = "rgba(139, 233, 253, 0.4)";
+ctx.fillText("P: pause   R: restart", 230, H - 10);
 if (countdown > 0 && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "bold 64px sans-serif";
