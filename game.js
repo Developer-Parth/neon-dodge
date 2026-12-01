@@ -11,7 +11,7 @@ let diffName = "normal";
 const diffRow = document.createElement("div");
 diffRow.id = "diffRow";
 const diffStyle = document.createElement("style");
-diffStyle.textContent = "#diffRow{display:flex;gap:8px}.diffBtn{padding:6px 14px;font-size:14px;color:#9fd8e8;background:transparent;border:1px solid #19e3ff;border-radius:6px;cursor:pointer}.diffBtn.sel{color:#05050a;background:#19e3ff}#nameRow{display:none;gap:8px}#nameInput{padding:8px 12px;font-size:14px;color:#e8f6ff;background:#0a0a12;border:1px solid #19e3ff;border-radius:6px;width:150px}#saveBtn{padding:8px 14px;font-size:14px;color:#05050a;background:#19e3ff;border:none;border-radius:6px;cursor:pointer}#board{font-size:14px;color:#9fd8e8;text-align:center;line-height:1.6}";
+diffStyle.textContent = "#diffRow{display:flex;gap:8px}.diffBtn{padding:6px 14px;font-size:14px;color:#9fd8e8;background:transparent;border:1px solid #19e3ff;border-radius:6px;cursor:pointer}.diffBtn.sel{color:#05050a;background:#19e3ff}#nameRow{display:none;gap:8px}#nameInput{padding:8px 12px;font-size:14px;color:#e8f6ff;background:#0a0a12;border:1px solid #19e3ff;border-radius:6px;width:150px}#saveBtn{padding:8px 14px;font-size:14px;color:#05050a;background:#19e3ff;border:none;border-radius:6px;cursor:pointer}#board{font-size:14px;color:#9fd8e8;text-align:center;line-height:1.6}#newBest{display:none;color:#ffe14d;font-size:18px;margin-top:6px;text-shadow:0 0 12px #ffe14d}";
 document.head.appendChild(diffStyle);
 ["easy", "normal", "hard"].forEach(function (name) {
 const b = document.createElement("button");
@@ -42,6 +42,10 @@ overlay.appendChild(nameRow);
 const board = document.createElement("div");
 board.id = "board";
 overlay.appendChild(board);
+const newBest = document.createElement("div");
+newBest.id = "newBest";
+newBest.textContent = "NEW BEST!";
+overlay.appendChild(newBest);
 let scores = [];
 try {
 scores = JSON.parse(localStorage.getItem("scores") || "[]");
@@ -181,6 +185,7 @@ startTime = Date.now();
 running = true;
 paused = false;
 nameRow.style.display = "none";
+newBest.style.display = "none";
 overlay.style.display = "none";
 }
 
@@ -328,6 +333,7 @@ flash = 1;
 shake = 22;
 beep(140, 0.5, "sawtooth");
 if (score > best) {
+newBest.style.display = "block";
 best = score;
 localStorage.setItem("best", String(best));
 bestEl.textContent = best;
