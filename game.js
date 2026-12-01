@@ -435,7 +435,7 @@ particles.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y + PLAYER_H + 2, vx: (Ma
 }
 player.x += player.vx;
 trail.push(player.x);
-const maxTrail = Math.min(24, 6 + level * 3);
+const maxTrail = Math.min(30, 6 + level * 3 + (combo >= 10 ? 6 : combo >= 5 ? 3 : 0));
 while (trail.length > maxTrail) trail.shift();
 if (wrapOn) {
 if (player.x < -PLAYER_W) player.x = W;
@@ -606,6 +606,7 @@ ctx.fillRect(st.x, st.y, st.s, st.s);
 ctx.fillStyle = "#8be9fd";
 for (let i = 0; i < trail.length; i++) {
 ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
+ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 ctx.globalAlpha = 1;
