@@ -456,6 +456,23 @@ if (zx > W - 60) zx = W - 60;
 }
 beep(600, 0.12, "triangle");
 }
+function spawnTunnel() {
+waves += 1;
+floaters.push({ x: W / 2 - 40, y: 120, text: "TUNNEL!", life: 1.2 });
+const gapX = 120 + Math.random() * (W - 240);
+for (let x = 0; x < W; x += 40) {
+if (Math.abs(x + 10 - gapX) < 90) continue;
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: x,
+y: -24,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.6 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});}
+beep(700, 0.12, "square");
+}
 
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
@@ -527,6 +544,7 @@ if (frame % 2400 === 1200) spawnColumns();
 if (frame % 3000 === 1500) spawnWall();
 if (frame % 3600 === 1800) spawnSpiral();
 if (frame % 4200 === 2100) spawnZigzag();
+if (frame % 5100 === 2550) spawnTunnel();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
