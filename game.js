@@ -280,6 +280,11 @@ speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(330, 0.12, "triangle");
 }
 
+function burst(bx, by, bcolor) {
+for (let i = 0; i < 10; i++) {
+particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
+}
+}
 function explode() {
 const cx = player.x + PLAYER_W / 2;
 for (let i = 0; i < 40; i++) {
@@ -368,26 +373,31 @@ score += 100;
 orbsCollected += 1;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "BONUS +100", life: 1 });
 beep(1560, 0.12, "triangle");
+burst(b.x, PLAYER_Y, "#ffe14d");
 b.y = H + 999;
 } else if (b.mega) {
 score += 250;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "MEGA +250", life: 1 });
 beep(1980, 0.15, "triangle");
+burst(b.x, PLAYER_Y, "#b26bff");
 b.y = H + 999;
 } else if (b.doubleItem) {
 doubleUntil = Date.now() + 10000;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "DOUBLE POINTS 10s", life: 1.2 });
 beep(880, 0.15, "triangle");
+burst(b.x, PLAYER_Y, "#7dff5a");
 b.y = H + 999;
 } else if (b.slowItem) {
 slowUntil = Date.now() + 5000;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SLOW-MO 5s", life: 1.2 });
 beep(440, 0.2, "sine");
+burst(b.x, PLAYER_Y, "#ffb14d");
 b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SHIELD!", life: 1 });
 beep(720, 0.15, "sine");
+burst(b.x, PLAYER_Y, "#19e3ff");
 b.y = H + 999;
 } else if (shield) {
 shield = false;
@@ -497,7 +507,7 @@ ctx.fillRect(b.x, b.y, b.size, b.size);
 ctx.shadowBlur = 0;
 for (const p of particles) {
 ctx.globalAlpha = Math.max(0, p.life);
-ctx.fillStyle = "#ff3860";
+ctx.fillStyle = p.color || "#ff3860";
 ctx.fillRect(p.x, p.y, 4, 4);
 }
 ctx.globalAlpha = 1;
