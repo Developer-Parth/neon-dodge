@@ -46,6 +46,10 @@ const newBest = document.createElement("div");
 newBest.id = "newBest";
 newBest.textContent = "NEW BEST!";
 overlay.appendChild(newBest);
+const statsLine = document.createElement("div");
+statsLine.id = "statsLine";
+statsLine.style.cssText = "font-size:13px;color:#7fb8c8;margin-top:8px";
+overlay.appendChild(statsLine);
 let scores = [];
 try {
 scores = JSON.parse(localStorage.getItem("scores") || "[]");
@@ -141,6 +145,10 @@ let lastSurvMs = 0;
 let maxCombo = 0;
 let fever = false;
 let bestCombo = Number(localStorage.getItem("bestCombo") || 0);
+function renderStatsLine() {
+statsLine.textContent = "Lifetime: " + totalGames + " games   " + totalDodges + " dodged   Best combo x" + bestCombo;
+}
+renderStatsLine();
 let startTime = 0;
 let audioCtx = null;
 let muted = localStorage.getItem("muted") === "1";
@@ -674,6 +682,7 @@ totalGames += 1;
 totalDodges += dodged;
 localStorage.setItem("totalGames", String(totalGames));
 localStorage.setItem("totalDodges", String(totalDodges));
+renderStatsLine();
 beep(140, 0.5, "sawtooth");
 if (score > best) {
 newBest.style.display = "block";
