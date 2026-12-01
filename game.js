@@ -103,6 +103,8 @@ let level = 1;
 let prevLevel = 1;
 let milestone = 0;
 let best = Number(localStorage.getItem("best") || 0);
+let totalGames = Number(localStorage.getItem("totalGames") || 0);
+let totalDodges = Number(localStorage.getItem("totalDodges") || 0);
 let running = false;
 let paused = false;
 let frame = 0;
@@ -611,6 +613,10 @@ paused = false;
 explode();
 lvlFlash = 1;
 shake = 22;
+totalGames += 1;
+totalDodges += dodged;
+localStorage.setItem("totalGames", String(totalGames));
+localStorage.setItem("totalDodges", String(totalDodges));
 beep(140, 0.5, "sawtooth");
 if (score > best) {
 newBest.style.display = "block";
@@ -620,7 +626,7 @@ bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
 const secs = Math.floor((Date.now() - startTime) / 1000);
-overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected + "   Waves: " + waves;
+overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected + "   Waves: " + waves + "<br>Lifetime: " + totalGames + " games, " + totalDodges + " blocks dodged";
 nameInput.value = "";
 nameRow.style.display = score > 0 ? "flex" : "none";
 startBtn.textContent = "Restart";
