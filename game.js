@@ -257,11 +257,11 @@ function spawn() {
 const size = rand(18, 34);
 const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
 const bonus = Math.random() < 0.1;
-const shieldItem = !bonus && Math.random() < 0.05;
+const shieldItem = !bonus && Math.random() < Math.min(0.09, 0.04 + level * 0.004);
 const mega = !bonus && !shieldItem && Math.random() < 0.03;
 const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
 const slowItem = !bonus && !shieldItem && !mega && !doubleItem && Math.random() < 0.04;
-const magnetItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && Math.random() < 0.04;
+const magnetItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && Math.random() < Math.min(0.08, 0.03 + level * 0.003);
 blocks.push({
 x: rand(0, W - size),
 y: -size,
@@ -546,7 +546,7 @@ const nmBonus = 50 * nmStreak;
 score += nmBonus;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 50, text: nmStreak > 1 ? "NEAR MISS x" + nmStreak + "! +" + nmBonus : "NEAR MISS! +50", life: 1 });
 shake = Math.max(shake, 8);
-beep(1320, 0.12, "square");
+beep(1100 + nmStreak * 120, 0.12, "square");
 }
 }
 }
@@ -723,6 +723,7 @@ if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
 ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
+ctx.fillText("Score " + score + "   Combo x" + combo + "   Dodged " + dodged, W / 2 - 140, H / 2 + 28);
 ctx.font = "16px sans-serif";
 ctx.fillText("Score " + score + "   Time " + survived + "s   Dodged " + dodged + "   Best combo x" + maxCombo, W / 2 - 150, H / 2 + 30);
 }
