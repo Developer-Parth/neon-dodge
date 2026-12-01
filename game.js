@@ -262,6 +262,23 @@ speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diff
 });
 }
 
+function spawnV() {
+const cxv = rand(80, W - 80);
+floaters.push({ x: W / 2 - 40, y: 120, text: "FORMATION!", life: 1.2 });
+for (let i = 0; i < 5; i++) {
+const off = i - 2;
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: cxv + off * 30,
+y: -24 - Math.abs(off) * 26,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.4 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(520, 0.12, "triangle");
+}
 function spawnWave() {
 const gapX = rand(60, W - 60);
 floaters.push({ x: W / 2 - 30, y: 120, text: "WAVE!", life: 1.2 });
@@ -337,6 +354,7 @@ return;
 frame++;
 if (frame % spawnEvery === 0) spawn();
 if (frame % 900 === 450) spawnWave();
+if (frame % 1500 === 750) spawnV();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
@@ -533,6 +551,10 @@ ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < slowUntil) {
+ctx.fillStyle = "rgba(255, 177, 77, 0.08)";
+ctx.fillRect(0, 0, W, H);
 }
 if (Date.now() < slowUntil) {
 ctx.fillStyle = "#ffb14d";
