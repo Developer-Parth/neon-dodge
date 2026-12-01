@@ -101,6 +101,7 @@ let floaters = [];
 let combo = 0;
 let wrapOn = false;
 let comboTimer = 0;
+let bestComboBeaten = false;
 let score = 0;
 const PLAYER_COLORS = ["#ff3860", "#ff9f1a", "#f7d354", "#4dff88", "#19e3ff", "#b26bff"];
 let level = 1;
@@ -250,6 +251,7 @@ floaters = [];
 combo = 0;
 fever = false;
 comboTimer = 0;
+bestComboBeaten = false;
 magnetUntil = 0;
 lvlFlash = 0;
 score = 0;
@@ -624,6 +626,11 @@ floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "COMBO x" + combo + "!", lif
 beep(1560, 0.2, "square");
 }
 maxCombo = Math.max(maxCombo, combo);
+if (!bestComboBeaten && bestCombo > 0 && maxCombo > bestCombo) {
+bestComboBeaten = true;
+floaters.push({ x: W / 2 - 80, y: H / 2 - 70, text: "NEW BEST COMBO!", life: 1.6 });
+beep(1320, 0.25, "triangle");
+}
 if (maxCombo > bestCombo) {
 bestCombo = maxCombo;
 localStorage.setItem("bestCombo", String(bestCombo));
@@ -650,6 +657,8 @@ if (comboTimer > 0) {
 comboTimer -= 1;
 if (comboTimer === 0) { combo = 0; nmStreak = 0; fever = false; }
 }
+if (combo >= 5 && comboTimer === 60) beep(440, 0.08, "square", 0.03);
+if (combo >= 5 && comboTimer === 30) beep(330, 0.08, "square", 0.03);
 score += (Date.now() < doubleUntil ? 2 : 1) * (fever ? 3 : 1);
 survived = Math.floor((Date.now() - startTime) / 1000);
 const survMs = Math.floor(survived / 30);
