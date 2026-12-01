@@ -114,6 +114,7 @@ let orbsCollected = 0;
 let shield = false;
 let countdown = 0;
 let doubleUntil = 0;
+let slowUntil = 0;
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -160,6 +161,9 @@ window.addEventListener("keydown", (e) => {
 if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.preventDefault();
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
 if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+if (e.key === "Escape" && running) {
+paused = true;
+}
 if ((e.key === "p" || e.key === "P") && running) {
 paused = !paused;
 }
@@ -223,16 +227,18 @@ const bonus = Math.random() < 0.1;
 const shieldItem = !bonus && Math.random() < 0.05;
 const mega = !bonus && !shieldItem && Math.random() < 0.03;
 const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
+const slowItem = !bonus && !shieldItem && !mega && !doubleItem && Math.random() < 0.04;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem || mega || doubleItem ? 18 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : type.color,
+size: bonus || shieldItem || mega || doubleItem || slowItem ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
 mega: mega,
 doubleItem: doubleItem,
+slowItem: slowItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -327,7 +333,8 @@ player.x += player.vx;
 if (player.x < 0) player.x = 0;
 if (player.x > W - PLAYER_W) player.x = W - PLAYER_W;
 
-for (const b of blocks) b.y += b.speed;
+const slowMul = Date.now() < slowUntil ? 0.5 : 1;
+for (const b of blocks) b.y += b.speed * slowMul;
 blocks = blocks.filter((b) => b.y < H + 40);
 
 for (const b of blocks) {
@@ -352,6 +359,11 @@ b.y = H + 999;
 doubleUntil = Date.now() + 10000;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "DOUBLE POINTS 10s", life: 1.2 });
 beep(880, 0.15, "triangle");
+b.y = H + 999;
+} else if (b.slowItem) {
+slowUntil = Date.now() + 5000;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SLOW-MO 5s", life: 1.2 });
+beep(440, 0.2, "sine");
 b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
@@ -490,6 +502,11 @@ if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
+ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < slowUntil) {
+ctx.fillStyle = "#ffb14d";
+ctx.fillText("SLOW " + Math.ceil((slowUntil - Date.now()) / 1000) + "s", W - 70, 80);
 ctx.fillStyle = "#8be9fd";
 }
 if (Date.now() < doubleUntil) {
