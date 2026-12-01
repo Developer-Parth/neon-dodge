@@ -115,6 +115,9 @@ let shield = false;
 let countdown = 0;
 let doubleUntil = 0;
 let slowUntil = 0;
+let musicTimer = null;
+let musicStep = 0;
+const MUSIC = [220, 0, 330, 0, 262, 0, 392, 0];
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -127,14 +130,29 @@ stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
 
 bestEl.textContent = best;
 
-function beep(freq, dur, type) {
+function startMusic() {
+stopMusic();
+musicTimer = setInterval(function () {
+if (muted || paused || !running || document.hidden || countdown > 0) return;
+const f = MUSIC[musicStep % MUSIC.length];
+musicStep++;
+if (f > 0) beep(f, 0.12, "triangle", 0.025);
+}, 220);
+}
+function stopMusic() {
+if (musicTimer) {
+clearInterval(musicTimer);
+musicTimer = null;
+}
+}
+function beep(freq, dur, type, vol) {
 try {
 if (!audioCtx || muted) return;
 const o = audioCtx.createOscillator();
 const g = audioCtx.createGain();
 o.type = type || "square";
 o.frequency.value = freq;
-g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+g.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime);
 g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
 o.connect(g);
 g.connect(audioCtx.destination);
@@ -215,6 +233,7 @@ startTime = Date.now();
 running = true;
 paused = false;
 countdown = 180;
+startMusic();
 nameRow.style.display = "none";
 newBest.style.display = "none";
 overlay.style.display = "none";
@@ -420,6 +439,7 @@ beep(660, 0.1, "triangle");
 }
 
 function endGame() {
+stopMusic();
 running = false;
 paused = false;
 explode();
