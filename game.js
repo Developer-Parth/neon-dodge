@@ -739,6 +739,13 @@ ctx.strokeStyle = "#e8f6ff";
 ctx.lineWidth = 2;
 ctx.strokeRect(player.x - 7, PLAYER_Y - 7, PLAYER_W + 14, PLAYER_H + 14);
 }
+if (Date.now() < magnetUntil) {
+ctx.strokeStyle = "rgba(255, 90, 208, 0.5)";
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.arc(player.x + PLAYER_W / 2, PLAYER_Y + PLAYER_H / 2, 40 + Math.sin(frame / 8) * 6, 0, Math.PI * 2);
+ctx.stroke();
+}
 }
 for (const b of blocks) {
 if (b.y < 0 && b.speed > 3.5) {
@@ -810,6 +817,21 @@ ctx.fillRect(0, 0, W, H);
 if (Date.now() < doubleUntil) {
 ctx.fillStyle = "#7dff5a";
 ctx.fillText("x2 " + Math.ceil((doubleUntil - Date.now()) / 1000) + "s", W - 70, 60);
+ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < magnetUntil) {
+ctx.fillStyle = "#ff5ad0";
+ctx.fillText("MAGNET " + Math.ceil((magnetUntil - Date.now()) / 1000) + "s", W - 70, 100);
+ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < ghostUntil) {
+ctx.fillStyle = "#e8f6ff";
+ctx.fillText("GHOST " + Math.ceil((ghostUntil - Date.now()) / 1000) + "s", W - 70, 120);
+ctx.fillStyle = "#8be9fd";
+}
+if (shield) {
+ctx.fillStyle = "#19e3ff";
+ctx.fillText("SHIELD", W - 70, 140);
 ctx.fillStyle = "#8be9fd";
 }
 ctx.textAlign = "right";
