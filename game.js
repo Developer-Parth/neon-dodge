@@ -218,14 +218,16 @@ const size = rand(18, 34);
 const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
 const bonus = Math.random() < 0.1;
 const shieldItem = !bonus && Math.random() < 0.05;
+const mega = !bonus && !shieldItem && Math.random() < 0.03;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem ? 16 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : type.color,
+size: bonus || shieldItem || mega ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
+mega: mega,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -331,6 +333,11 @@ orbsCollected += 1;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "BONUS +100", life: 1 });
 beep(1560, 0.12, "triangle");
 b.y = H + 999;
+} else if (b.mega) {
+score += 250;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "MEGA +250", life: 1 });
+beep(1980, 0.15, "triangle");
+b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SHIELD!", life: 1 });
@@ -432,7 +439,7 @@ ctx.strokeRect(player.x - 4, PLAYER_Y - 4, PLAYER_W + 8, PLAYER_H + 8);
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
-if (b.bonus || b.shieldItem) {
+if (b.bonus || b.shieldItem || b.mega) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
 ctx.fill();
@@ -463,9 +470,11 @@ ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 ctx.fillText("Time " + survived + "s", W - 70, 20);
+ctx.fillText("Best " + best, W - 70, 40);
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
+ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
 }
 ctx.textAlign = "right";
