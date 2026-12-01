@@ -111,6 +111,7 @@ let shake = 0;
 let dodged = 0;
 let nearMiss = 0;
 let orbsCollected = 0;
+let shield = false;
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -202,6 +203,7 @@ dodged = 0;
 nearMiss = 0;
 survived = 0;
 orbsCollected = 0;
+shield = false;
 maxCombo = 0;
 startTime = Date.now();
 running = true;
@@ -215,13 +217,15 @@ function spawn() {
 const size = rand(18, 34);
 const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
 const bonus = Math.random() < 0.1;
+const shieldItem = !bonus && Math.random() < 0.05;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus ? 16 : size,
-color: bonus ? "#ffe14d" : type.color,
+size: bonus || shieldItem ? 16 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : type.color,
 counted: false,
 bonus: bonus,
+shieldItem: shieldItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -327,6 +331,17 @@ orbsCollected += 1;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "BONUS +100", life: 1 });
 beep(1560, 0.12, "triangle");
 b.y = H + 999;
+} else if (b.shieldItem) {
+shield = true;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SHIELD!", life: 1 });
+beep(720, 0.15, "sine");
+b.y = H + 999;
+} else if (shield) {
+shield = false;
+floaters.push({ x: W / 2 - 40, y: H / 2 - 60, text: "SHIELD LOST", life: 1.2 });
+shake = Math.max(shake, 14);
+beep(180, 0.25, "sawtooth");
+b.y = H + 999;
 } else {
 endGame();
 return;
@@ -408,11 +423,16 @@ ctx.shadowBlur = 12;
 ctx.fillStyle = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 if (running) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
+if (shield) {
+ctx.strokeStyle = "#19e3ff";
+ctx.lineWidth = 3;
+ctx.strokeRect(player.x - 4, PLAYER_Y - 4, PLAYER_W + 8, PLAYER_H + 8);
+}
 }
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
-if (b.bonus) {
+if (b.bonus || b.shieldItem) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
 ctx.fill();
