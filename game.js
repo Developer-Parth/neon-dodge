@@ -627,6 +627,7 @@ beep(880, 0.2, "square");
 if (combo % 5 === 0) {
 floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "COMBO x" + combo + "!", life: 1.4 });
 beep(1560, 0.2, "square");
+beep(1560 + combo * 20, 0.12, "triangle", 0.04);
 }
 maxCombo = Math.max(maxCombo, combo);
 if (!bestComboBeaten && bestCombo > 0 && maxCombo > bestCombo) {
@@ -890,6 +891,10 @@ ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
 ctx.fillRect(W - 110, 26, 100, 6);
 ctx.fillStyle = comboTimer < 60 && Math.floor(frame / 10) % 2 === 0 ? "#ff3355" : combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : "#4de3ff";
 ctx.fillRect(W - 110, 26, 100 * (comboTimer / 180), 6);
+}
+if (fever) {
+ctx.fillStyle = "#ffe14d";
+ctx.fillRect(W - 110, 38, 100 * (comboTimer / 180), 4);
 }
 if (lvlFlash > 0) {
 ctx.fillStyle = "rgba(255, 255, 255, " + (lvlFlash * 0.35).toFixed(3) + ")";
