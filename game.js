@@ -111,7 +111,7 @@ let dodged = 0;
 let maxCombo = 0;
 let startTime = 0;
 let audioCtx = null;
-let muted = false;
+let muted = localStorage.getItem("muted") === "1";
 
 for (let i = 0; i < 70; i++) {
 stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
@@ -143,6 +143,12 @@ if (audioCtx.state === "suspended") audioCtx.resume();
 }
 
 const keys = { left: false, right: false };
+document.addEventListener("visibilitychange", function () {
+if (document.hidden && running && !paused) paused = true;
+});
+window.addEventListener("blur", function () {
+if (running && !paused) paused = true;
+});
 window.addEventListener("keydown", (e) => {
 if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.preventDefault();
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
@@ -152,6 +158,7 @@ paused = !paused;
 }
 if (e.key === "m" || e.key === "M") {
 muted = !muted;
+localStorage.setItem("muted", muted ? "1" : "0");
 }
 if (!running && e.key === "Enter" && document.activeElement !== nameInput) {
 startGame();
