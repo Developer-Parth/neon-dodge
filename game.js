@@ -138,6 +138,7 @@ const THEMES = [
 ];
 let survived = 0;
 let maxCombo = 0;
+let fever = false;
 let bestCombo = Number(localStorage.getItem("bestCombo") || 0);
 let startTime = 0;
 let audioCtx = null;
@@ -238,6 +239,7 @@ blocks = [];
 particles = [];
 floaters = [];
 combo = 0;
+fever = false;
 comboTimer = 0;
 magnetUntil = 0;
 lvlFlash = 0;
@@ -601,6 +603,11 @@ const dx = Math.max(player.x - (b.x + b.size), b.x - (player.x + PLAYER_W));
 if (dx < 40) {
 combo += 1;
 comboTimer = 180;
+if (combo >= 15 && !fever) {
+fever = true;
+floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "FEVER x3", life: 1.5 });
+beep(880, 0.2, "square");
+}
 if (combo % 5 === 0) {
 floaters.push({ x: W / 2 - 60, y: H / 2 - 90, text: "COMBO x" + combo + "!", life: 1.4 });
 beep(1560, 0.2, "square");
@@ -630,9 +637,9 @@ beep(1100 + nmStreak * 120, 0.12, "square");
 
 if (comboTimer > 0) {
 comboTimer -= 1;
-if (comboTimer === 0) { combo = 0; nmStreak = 0; }
+if (comboTimer === 0) { combo = 0; nmStreak = 0; fever = false; }
 }
-score += Date.now() < doubleUntil ? 2 : 1;
+score += (Date.now() < doubleUntil ? 2 : 1) * (fever ? 3 : 1);
 survived = Math.floor((Date.now() - startTime) / 1000);
 scoreEl.textContent = score;
 const m = Math.floor(score / 200);
@@ -833,6 +840,14 @@ if (shield) {
 ctx.fillStyle = "#19e3ff";
 ctx.fillText("SHIELD", W - 70, 140);
 ctx.fillStyle = "#8be9fd";
+}
+if (fever) {
+ctx.strokeStyle = "rgba(255, 51, 85, " + (0.4 + Math.sin(frame / 6) * 0.2).toFixed(3) + ")";
+ctx.lineWidth = 6;
+ctx.strokeRect(3, 3, W - 6, H - 6);
+ctx.fillStyle = "#ff5a5a";
+ctx.font = "bold 14px sans-serif";
+ctx.fillText("FEVER x3", W - 70, 160);
 }
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
