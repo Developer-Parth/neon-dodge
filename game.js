@@ -264,11 +264,12 @@ const mega = !bonus && !shieldItem && Math.random() < 0.03;
 const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
 const slowItem = !bonus && !shieldItem && !mega && !doubleItem && Math.random() < 0.04;
 const magnetItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && Math.random() < Math.min(0.08, 0.03 + level * 0.003);
+const bombItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && !magnetItem && Math.random() < 0.03;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem || mega || doubleItem || slowItem || magnetItem ? 18 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : magnetItem ? "#ff5ad0" : type.color,
+size: bonus || shieldItem || mega || doubleItem || slowItem || magnetItem || bombItem ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : magnetItem ? "#ff5ad0" : bombItem ? "#ff3860" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
@@ -276,11 +277,13 @@ mega: mega,
 doubleItem: doubleItem,
 slowItem: slowItem,
 magnetItem: magnetItem,
+bombItem: bombItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 if (shieldItem) floaters.push({ x: W / 2 - 70, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
 if (magnetItem) floaters.push({ x: W / 2 - 70, y: 60, text: "MAGNET ORB INCOMING", life: 1 });
 if (doubleItem) floaters.push({ x: W / 2 - 70, y: 60, text: "2X ORB INCOMING", life: 1 });
+if (bombItem) floaters.push({ x: W / 2 - 70, y: 60, text: "BOMB ORB INCOMING", life: 1 });
 }
 
 function spawnDiagonal() {
@@ -490,7 +493,7 @@ const slowMul = Date.now() < slowUntil ? 0.5 : 1;
 for (const b of blocks) b.y += b.speed * slowMul;
 if (Date.now() < magnetUntil) {
 for (const b of blocks) {
-if (b.bonus || b.shieldItem || b.mega || b.doubleItem || b.slowItem || b.magnetItem) {
+if (b.bonus || b.shieldItem || b.mega || b.doubleItem || b.slowItem || b.magnetItem || b.bombItem) {
 const targetX = player.x + PLAYER_W / 2 - b.size / 2;
 b.x += (targetX - b.x) * 0.06;
 }
@@ -535,6 +538,20 @@ magnetUntil = Date.now() + 8000;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "MAGNET 8s", life: 1.2 });
 beep(1100, 0.15, "triangle");
 burst(b.x, PLAYER_Y, "#ff5ad0");
+b.y = H + 999;
+} else if (b.bombItem) {
+let blasted = 0;
+for (const hb of blocks) {
+if (!hb.bonus && !hb.shieldItem && !hb.mega && !hb.doubleItem && !hb.slowItem && !hb.magnetItem && !hb.bombItem && hb.y > 0 && hb.y < H) {
+burst(hb.x, hb.y, hb.color);
+hb.y = H + 999;
+blasted += 1;
+}
+}
+score += blasted * 10;
+floaters.push({ x: W / 2 - 60, y: H / 2 - 60, text: "BOMB! +" + blasted * 10, life: 1.5 });
+shake = Math.max(shake, 18);
+beep(90, 0.4, "sawtooth");
 b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
@@ -684,7 +701,7 @@ ctx.fill();
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
-if (b.bonus || b.shieldItem || b.mega) {
+if (b.bonus || b.shieldItem || b.mega || b.bombItem) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
 ctx.fill();
