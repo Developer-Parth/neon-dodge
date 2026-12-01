@@ -356,6 +356,25 @@ speed: 2.3 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(440, 0.12, "triangle");
 }
 
+function spawnWall() {
+waves += 1;
+floaters.push({ x: W / 2 - 40, y: 120, text: "WALL!", life: 1.2 });
+const gapX = rand(60, W - 120);
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+for (let x = 0; x < W; x += 28) {
+if (x > gapX - 40 && x < gapX + 40) continue;
+blocks.push({
+x: x,
+y: -24,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.1 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(392, 0.14, "sawtooth");
+}
+
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
 particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
@@ -416,6 +435,7 @@ if (frame % 900 === 450) spawnWave();
 if (frame % 1500 === 750) spawnV();
 if (frame % 2100 === 1050) spawnDiagonal();
 if (frame % 2400 === 1200) spawnColumns();
+if (frame % 3000 === 1500) spawnWall();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
