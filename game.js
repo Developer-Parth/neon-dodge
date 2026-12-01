@@ -117,6 +117,8 @@ let shield = false;
 let countdown = 0;
 let doubleUntil = 0;
 let slowUntil = 0;
+let magnetUntil = 0;
+let lvlFlash = 0;
 let musicTimer = null;
 let musicStep = 0;
 const MUSIC = [220, 0, 330, 0, 262, 0, 392, 0];
@@ -222,6 +224,8 @@ particles = [];
 floaters = [];
 combo = 0;
 comboTimer = 0;
+magnetUntil = 0;
+lvlFlash = 0;
 score = 0;
 level = 1;
 prevLevel = 1;
@@ -253,17 +257,19 @@ const shieldItem = !bonus && Math.random() < 0.05;
 const mega = !bonus && !shieldItem && Math.random() < 0.03;
 const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
 const slowItem = !bonus && !shieldItem && !mega && !doubleItem && Math.random() < 0.04;
+const magnetItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && Math.random() < 0.04;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem || mega || doubleItem || slowItem ? 18 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : type.color,
+size: bonus || shieldItem || mega || doubleItem || slowItem || magnetItem ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : magnetItem ? "#ff5ad0" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
 mega: mega,
 doubleItem: doubleItem,
 slowItem: slowItem,
+magnetItem: magnetItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -386,6 +392,7 @@ level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
 if (level > prevLevel) {
 beep(880, 0.15, "square");
+lvlFlash = 1;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
 prevLevel = level;
 }
@@ -408,6 +415,14 @@ if (player.x > W - PLAYER_W) player.x = W - PLAYER_W;
 
 const slowMul = Date.now() < slowUntil ? 0.5 : 1;
 for (const b of blocks) b.y += b.speed * slowMul;
+if (Date.now() < magnetUntil) {
+for (const b of blocks) {
+if (b.bonus || b.shieldItem || b.mega || b.doubleItem || b.slowItem || b.magnetItem) {
+const targetX = player.x + PLAYER_W / 2 - b.size / 2;
+b.x += (targetX - b.x) * 0.06;
+}
+}
+}
 blocks = blocks.filter((b) => b.y < H + 40);
 
 for (const b of blocks) {
@@ -441,6 +456,12 @@ slowUntil = Date.now() + 5000;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SLOW-MO 5s", life: 1.2 });
 beep(440, 0.2, "sine");
 burst(b.x, PLAYER_Y, "#ffb14d");
+b.y = H + 999;
+} else if (b.magnetItem) {
+magnetUntil = Date.now() + 8000;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "MAGNET 8s", life: 1.2 });
+beep(1100, 0.15, "triangle");
+burst(b.x, PLAYER_Y, "#ff5ad0");
 b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
@@ -502,7 +523,7 @@ stopMusic();
 running = false;
 paused = false;
 explode();
-flash = 1;
+lvlFlash = 1;
 shake = 22;
 beep(140, 0.5, "sawtooth");
 if (score > best) {
@@ -617,6 +638,17 @@ ctx.fillStyle = "#8be9fd";
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.textAlign = "left";
+if (combo > 1 && comboTimer > 0) {
+ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+ctx.fillRect(W - 110, 26, 100, 6);
+ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : "#4de3ff";
+ctx.fillRect(W - 110, 26, 100 * (comboTimer / 180), 6);
+}
+if (lvlFlash > 0) {
+ctx.fillStyle = "rgba(255, 255, 255, " + (lvlFlash * 0.35).toFixed(3) + ")";
+ctx.fillRect(0, 0, W, H);
+lvlFlash -= 0.04;
+}
 ctx.fillText(muted ? "M: muted" : "M: sound", 10, H - 10);
 ctx.fillStyle = wrapOn ? "#7dff5a" : "rgba(139, 233, 253, 0.4)";
 ctx.fillText("X: wrap " + (wrapOn ? "on" : "off"), 110, H - 10);
