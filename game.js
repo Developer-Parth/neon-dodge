@@ -96,6 +96,7 @@ const BLOCK_TYPES = [
 let player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 let blocks = [];
 let particles = [];
+let rings = [];
 let stars = [];
 let floaters = [];
 let combo = 0;
@@ -453,6 +454,8 @@ p.vy += 0.08;
 p.life -= 0.02;
 }
 particles = particles.filter((p) => p.life > 0);
+for (const r of rings) { r.r += 6; r.life -= 0.03; }
+rings = rings.filter(function (r) { return r.life > 0; });
 }
 
 function updateStars() {
@@ -584,6 +587,7 @@ score += blasted * 10;
 floaters.push({ x: W / 2 - 60, y: H / 2 - 60, text: "BOMB! +" + blasted * 10, life: 1.5 });
 shake = Math.max(shake, 18);
 beep(90, 0.4, "sawtooth");
+rings.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y, r: 10, life: 0.6 });
 b.y = H + 999;
 } else if (b.ghostItem) {
 ghostUntil = Date.now() + 5000;
@@ -822,6 +826,14 @@ for (const p of particles) {
 ctx.globalAlpha = Math.max(0, p.life);
 ctx.fillStyle = p.color || "#ff3860";
 ctx.fillRect(p.x, p.y, 4, 4);
+}
+ctx.globalAlpha = 1;
+for (const r of rings) {
+ctx.globalAlpha = Math.max(0, r.life);
+ctx.strokeStyle = "#ffe14d";
+ctx.beginPath();
+ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+ctx.stroke();
 }
 ctx.globalAlpha = 1;
 for (const f of floaters) {
