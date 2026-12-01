@@ -507,6 +507,8 @@ if (level > prevLevel) {
 startMusic();
 beep(660 + level * 60, 0.15, "square");
 lvlFlash = 1;
+burst(player.x + PLAYER_W / 2, PLAYER_Y, "#ffe14d");
+beep(660 + level * 40, 0.12, "square");
 floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
 if ((level - 1) % 5 === 0 && level > 1) floaters.push({ x: W / 2 - 80, y: H / 2 - 64, text: "THEME: " + THEMES[Math.floor((level - 1) / 5) % THEMES.length].name, life: 1.5 });
 prevLevel = level;
@@ -779,6 +781,7 @@ for (let i = 0; i < trail.length; i++) {
 ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (fever) ctx.fillStyle = "#ffe14d";
+if (Date.now() < ghostUntil) ctx.fillStyle = "#e8f6ff";
 ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 ctx.globalAlpha = 1;
