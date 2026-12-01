@@ -375,6 +375,24 @@ speed: 2.1 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(392, 0.14, "sawtooth");
 }
 
+function spawnSpiral() {
+waves += 1;
+floaters.push({ x: W / 2 - 40, y: 120, text: "SPIRAL!", life: 1.2 });
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+const phase = Math.random() * Math.PI * 2;
+for (let i = 0; i < 14; i++) {
+blocks.push({
+x: W / 2 + Math.sin(phase + i * 0.55) * (W / 3) - 12,
+y: -24 - i * 40,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(494, 0.12, "triangle");
+}
+
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
 particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
@@ -436,6 +454,7 @@ if (frame % 1500 === 750) spawnV();
 if (frame % 2100 === 1050) spawnDiagonal();
 if (frame % 2400 === 1200) spawnColumns();
 if (frame % 3000 === 1500) spawnWall();
+if (frame % 3600 === 1800) spawnSpiral();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
