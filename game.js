@@ -391,6 +391,14 @@ flash -= 0.03;
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level, 10, 20);
+if (combo > 1) {
+ctx.fillStyle = "#ffe14d";
+ctx.fillText("Combo x" + combo, 10, 40);
+ctx.fillStyle = "#8be9fd";
+}
+ctx.textAlign = "right";
+ctx.fillText("Score " + score, W - 10, 20);
+ctx.textAlign = "left";
 if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
