@@ -112,6 +112,7 @@ let dodged = 0;
 let nearMiss = 0;
 let orbsCollected = 0;
 let shield = false;
+let countdown = 0;
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -208,6 +209,7 @@ maxCombo = 0;
 startTime = Date.now();
 running = true;
 paused = false;
+countdown = 180;
 nameRow.style.display = "none";
 newBest.style.display = "none";
 overlay.style.display = "none";
@@ -294,6 +296,11 @@ floaters = floaters.filter((f) => f.life > 0);
 }
 
 function update() {
+if (countdown > 0) {
+countdown -= 1;
+if (countdown === 0) floaters.push({ x: W / 2 - 20, y: H / 2 - 80, text: "GO!", life: 1 });
+return;
+}
 frame++;
 if (frame % spawnEvery === 0) spawn();
 if (frame % 900 === 450) spawnWave();
@@ -481,6 +488,13 @@ ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.textAlign = "left";
 ctx.fillText(muted ? "M: muted" : "M: sound", 10, H - 10);
+if (countdown > 0 && running) {
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 64px sans-serif";
+ctx.textAlign = "center";
+ctx.fillText(String(Math.ceil(countdown / 60)), W / 2, H / 2);
+ctx.textAlign = "left";
+}
 if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
