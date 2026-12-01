@@ -932,6 +932,11 @@ ctx.fillText("Score " + score, W - 10, 20);
 ctx.fillText("Next level at " + level * 150 + " pts", W / 2 - 70, 20);
 ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.textAlign = "left";
+if (wrapOn) {
+ctx.fillStyle = "#8be9fd";
+ctx.fillText("< WRAP >", 10, H - 10);
+ctx.fillText("< WRAP >", W - 80, H - 10);
+}
 if (combo > 1 && comboTimer > 0) {
 ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
 ctx.fillRect(W - 110, 26, 100, 6);
