@@ -130,6 +130,12 @@ let lvlFlash = 0;
 let musicTimer = null;
 let musicStep = 0;
 const MUSIC = [220, 0, 330, 0, 262, 0, 392, 0];
+const THEMES = [
+{ name: "NEON NIGHT", star: "rgba(139, 233, 253, 0.45)", trail: "#8be9fd" },
+{ name: "MAGMA", star: "rgba(255, 177, 77, 0.45)", trail: "#ffb14d" },
+{ name: "VIRIDIAN", star: "rgba(125, 255, 90, 0.45)", trail: "#7dff5a" },
+{ name: "PULSE", star: "rgba(255, 90, 208, 0.45)", trail: "#ff5ad0" },
+];
 let survived = 0;
 let maxCombo = 0;
 let bestCombo = Number(localStorage.getItem("bestCombo") || 0);
@@ -473,6 +479,7 @@ if (level > prevLevel) {
 beep(660 + level * 60, 0.15, "square");
 lvlFlash = 1;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
+if ((level - 1) % 5 === 0 && level > 1) floaters.push({ x: W / 2 - 80, y: H / 2 - 64, text: "THEME: " + THEMES[Math.floor((level - 1) / 5) % THEMES.length].name, life: 1.5 });
 prevLevel = level;
 }
 
@@ -677,7 +684,8 @@ ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
 shake *= 0.88;
 if (shake < 0.4) shake = 0;
 }
-ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
+const theme = THEMES[Math.floor((level - 1) / 5) % THEMES.length];
+cctx.fillStyle = theme.star;
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
@@ -707,7 +715,7 @@ ctx.stroke();
 }
 }
 const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
-ctx.fillStyle = "#8be9fd";
+ctx.fillStyle = theme.trail;
 for (let i = 0; i < trail.length; i++) {
 ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
