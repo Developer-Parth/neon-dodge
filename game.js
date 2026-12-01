@@ -276,6 +276,7 @@ level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
 if (level > prevLevel) {
 beep(880, 0.15, "square");
+floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
 prevLevel = level;
 }
 
@@ -283,6 +284,9 @@ const SPEED = 6;
 if (keys.left) player.vx = -SPEED;
 else if (keys.right) player.vx = SPEED;
 else player.vx = 0;
+if (player.vx !== 0 && frame % 3 === 0) {
+particles.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y + PLAYER_H + 2, vx: (Math.random() - 0.5) * 0.6, vy: 0.8 + Math.random() * 0.6, life: 0.5 });
+}
 player.x += player.vx;
 if (player.x < 0) player.x = 0;
 if (player.x > W - PLAYER_W) player.x = W - PLAYER_W;
