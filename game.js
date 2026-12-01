@@ -685,7 +685,7 @@ shake *= 0.88;
 if (shake < 0.4) shake = 0;
 }
 const theme = THEMES[Math.floor((level - 1) / 5) % THEMES.length];
-cctx.fillStyle = theme.star;
+ctx.fillStyle = theme.star;
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
