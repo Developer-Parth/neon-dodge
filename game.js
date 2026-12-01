@@ -113,6 +113,7 @@ let nearMiss = 0;
 let orbsCollected = 0;
 let shield = false;
 let countdown = 0;
+let doubleUntil = 0;
 let survived = 0;
 let maxCombo = 0;
 let startTime = 0;
@@ -221,15 +222,17 @@ const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
 const bonus = Math.random() < 0.1;
 const shieldItem = !bonus && Math.random() < 0.05;
 const mega = !bonus && !shieldItem && Math.random() < 0.03;
+const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem || mega ? 18 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : type.color,
+size: bonus || shieldItem || mega || doubleItem ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
 mega: mega,
+doubleItem: doubleItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -345,6 +348,11 @@ score += 250;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "MEGA +250", life: 1 });
 beep(1980, 0.15, "triangle");
 b.y = H + 999;
+} else if (b.doubleItem) {
+doubleUntil = Date.now() + 10000;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "DOUBLE POINTS 10s", life: 1.2 });
+beep(880, 0.15, "triangle");
+b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SHIELD!", life: 1 });
@@ -389,7 +397,7 @@ if (comboTimer > 0) {
 comboTimer -= 1;
 if (comboTimer === 0) combo = 0;
 }
-score++;
+score += Date.now() < doubleUntil ? 2 : 1;
 survived = Math.floor((Date.now() - startTime) / 1000);
 scoreEl.textContent = score;
 const m = Math.floor(score / 200);
@@ -482,6 +490,11 @@ if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
+ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < doubleUntil) {
+ctx.fillStyle = "#7dff5a";
+ctx.fillText("x2 " + Math.ceil((doubleUntil - Date.now()) / 1000) + "s", W - 70, 60);
 ctx.fillStyle = "#8be9fd";
 }
 ctx.textAlign = "right";
