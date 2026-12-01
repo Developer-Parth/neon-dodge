@@ -801,6 +801,10 @@ ctx.lineTo(b.x + b.size / 2 + 7, 14);
 ctx.closePath();
 ctx.fill();
 }
+if (b.y < 0 && b.speed <= 3.5) {
+ctx.fillStyle = "rgba(255, 90, 90, 0.5)";
+ctx.fillRect(b.x, 0, b.size, 3);
+}
 }
 for (const b of blocks) {
 ctx.shadowColor = b.color;
@@ -890,6 +894,7 @@ ctx.fillText("FEVER x3", W - 70, 160);
 }
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
+ctx.fillText("Next level at " + level * 150 + " pts", W / 2 - 70, 20);
 ctx.textAlign = "left";
 if (combo > 1 && comboTimer > 0) {
 ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
