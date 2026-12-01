@@ -851,8 +851,8 @@ flash -= 0.03;
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
 ctx.fillText("Level " + level + " - " + diffName, 10, 20);
-ctx.fillText("Time " + survived + "s", W - 70, 20);
-ctx.fillText("Best " + best, W - 70, 40);
+ctx.fillText("Time " + survived + "s", W - 160, 20);
+ctx.fillText("Best " + best, W - 160, 40);
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
