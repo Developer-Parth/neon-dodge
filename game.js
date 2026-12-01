@@ -108,6 +108,7 @@ let spawnEvery = 18;
 let flash = 0;
 let shake = 0;
 let dodged = 0;
+let nearMiss = 0;
 let maxCombo = 0;
 let startTime = 0;
 let audioCtx = null;
@@ -195,6 +196,7 @@ frame = 0;
 spawnEvery = 18;
 flash = 0;
 dodged = 0;
+nearMiss = 0;
 maxCombo = 0;
 startTime = Date.now();
 running = true;
@@ -329,6 +331,13 @@ floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: 
 shake = Math.max(shake, 5);
 beep(990, 0.07, "sine");
 }
+if (dx < 8) {
+nearMiss += 1;
+score += 50;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 50, text: "NEAR MISS! +50", life: 1 });
+shake = Math.max(shake, 8);
+beep(1320, 0.12, "square");
+}
 }
 }
 
@@ -360,7 +369,7 @@ bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
 const secs = Math.floor((Date.now() - startTime) / 1000);
-overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo;
+overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss;
 nameInput.value = "";
 nameRow.style.display = score > 0 ? "flex" : "none";
 startBtn.textContent = "Restart";
