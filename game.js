@@ -124,6 +124,23 @@ speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12),
 });
 }
 
+function spawnWave() {
+const gapX = rand(60, W - 60);
+for (let x = 0; x < W; x += 34) {
+if (Math.abs(x + 12 - gapX) < 70) continue;
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: x,
+y: -24,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12),
+});
+}
+beep(330, 0.12, "triangle");
+}
+
 function explode() {
 const cx = player.x + PLAYER_W / 2;
 for (let i = 0; i < 40; i++) {
@@ -170,6 +187,7 @@ floaters = floaters.filter((f) => f.life > 0);
 function update() {
 frame++;
 if (frame % spawnEvery === 0) spawn();
+if (frame % 900 === 450) spawnWave();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, 20 - level);
