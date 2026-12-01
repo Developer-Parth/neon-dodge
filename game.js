@@ -124,6 +124,7 @@ let dodged = 0;
 let waveClean = true;
 let lastWaveCheck = 0;
 let waves = 0;
+let lastMilestone = 0;
 let nearMiss = 0;
 let nmStreak = 0;
 let orbsCollected = 0;
@@ -545,6 +546,11 @@ if (frame % 3000 === 1500) spawnWall();
 if (frame % 3600 === 1800) spawnSpiral();
 if (frame % 4200 === 2100) spawnZigzag();
 if (frame % 5100 === 2550) spawnTunnel();
+if (waves > 0 && waves % 10 === 0 && waves !== lastMilestone) {
+lastMilestone = waves;
+floaters.push({ x: W / 2 - 60, y: 150, text: waves + " WAVES!", life: 1.5 });
+beep(750, 0.15, "square");
+}
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
