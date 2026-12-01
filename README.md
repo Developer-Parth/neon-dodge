@@ -2,6 +2,19 @@
 
 A small browser arcade game. Move the paddle, dodge the falling blocks, survive as long as you can.
 
+![Gameplay screenshot](screenshot.png)
+
+## Features
+
+- Three block types with different colors and speeds
+- Speed and spawn rate ramp up as your level rises
+- Sound effects
+- Touch controls on mobile
+- Particle explosions and a moving starfield background
+- Near-miss bonus points for close dodges
+- Red flash on game over
+- Best score saved in localStorage
+
 ## Run
 
 Open index.html in a browser, or serve the folder:
@@ -12,9 +25,11 @@ then open http://127.0.0.1:8080/.
 
 ## Controls
 
-- Left/Right arrows or A/D to move.
-- Score rises over time and for every block dodged.
-- Best score is saved in localStorage.
+- Left/Right arrows or A/D to move
+- P to pause
+- Touch and drag on mobile
+- Score rises over time and for every block dodged
+- Best score is saved in localStorage
 
 ## Files
 
