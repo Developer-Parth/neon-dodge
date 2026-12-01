@@ -95,6 +95,7 @@ let particles = [];
 let stars = [];
 let floaters = [];
 let combo = 0;
+let wrapOn = false;
 let comboTimer = 0;
 let score = 0;
 const PLAYER_COLORS = ["#ff3860", "#ff9f1a", "#f7d354", "#4dff88", "#19e3ff", "#b26bff"];
@@ -185,6 +186,10 @@ paused = true;
 }
 if ((e.key === "p" || e.key === "P") && running) {
 paused = !paused;
+}
+if (e.key === "x" || e.key === "X") {
+wrapOn = !wrapOn;
+beep(wrapOn ? 700 : 400, 0.08);
 }
 if (e.key === "m" || e.key === "M") {
 muted = !muted;
@@ -393,8 +398,13 @@ if (player.vx !== 0 && frame % 3 === 0) {
 particles.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y + PLAYER_H + 2, vx: (Math.random() - 0.5) * 0.6, vy: 0.8 + Math.random() * 0.6, life: 0.5 });
 }
 player.x += player.vx;
+if (wrapOn) {
+if (player.x < -PLAYER_W) player.x = W;
+if (player.x > W) player.x = -PLAYER_W;
+} else {
 if (player.x < 0) player.x = 0;
 if (player.x > W - PLAYER_W) player.x = W - PLAYER_W;
+}
 
 const slowMul = Date.now() < slowUntil ? 0.5 : 1;
 for (const b of blocks) b.y += b.speed * slowMul;
@@ -523,13 +533,26 @@ for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
 ctx.shadowBlur = 12;
-ctx.fillStyle = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
+const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
+ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (running) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
 if (shield) {
 ctx.strokeStyle = "#19e3ff";
 ctx.lineWidth = 3;
 ctx.strokeRect(player.x - 4, PLAYER_Y - 4, PLAYER_W + 8, PLAYER_H + 8);
+}
+}
+for (const b of blocks) {
+if (b.y < 0 && b.speed > 3.5) {
+ctx.shadowBlur = 0;
+ctx.fillStyle = "#ff3355";
+ctx.beginPath();
+ctx.moveTo(b.x + b.size / 2, 2);
+ctx.lineTo(b.x + b.size / 2 - 7, 14);
+ctx.lineTo(b.x + b.size / 2 + 7, 14);
+ctx.closePath();
+ctx.fill();
 }
 }
 for (const b of blocks) {
@@ -595,6 +618,8 @@ ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.textAlign = "left";
 ctx.fillText(muted ? "M: muted" : "M: sound", 10, H - 10);
+ctx.fillStyle = wrapOn ? "#7dff5a" : "rgba(139, 233, 253, 0.4)";
+ctx.fillText("X: wrap " + (wrapOn ? "on" : "off"), 110, H - 10);
 if (countdown > 0 && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "bold 64px sans-serif";
