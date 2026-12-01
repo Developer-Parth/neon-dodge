@@ -5,6 +5,29 @@ const bestEl = document.getElementById("best");
 const overlay = document.getElementById("overlay");
 const startBtn = document.getElementById("startBtn");
 
+const DIFFS = { easy: 0.7, normal: 1, hard: 1.5 };
+let diffMult = 1;
+let diffName = "normal";
+const diffRow = document.createElement("div");
+diffRow.id = "diffRow";
+const diffStyle = document.createElement("style");
+diffStyle.textContent = "#diffRow{display:flex;gap:8px}.diffBtn{padding:6px 14px;font-size:14px;color:#9fd8e8;background:transparent;border:1px solid #19e3ff;border-radius:6px;cursor:pointer}.diffBtn.sel{color:#05050a;background:#19e3ff}";
+document.head.appendChild(diffStyle);
+["easy", "normal", "hard"].forEach(function (name) {
+const b = document.createElement("button");
+b.className = "diffBtn" + (name === "normal" ? " sel" : "");
+b.textContent = name[0].toUpperCase() + name.slice(1);
+b.addEventListener("click", function () {
+diffMult = DIFFS[name];
+diffName = name;
+const all = diffRow.querySelectorAll(".diffBtn");
+for (const x of all) x.classList.remove("sel");
+b.classList.add("sel");
+});
+diffRow.appendChild(b);
+});
+overlay.insertBefore(diffRow, startBtn);
+
 const W = canvas.width;
 const H = canvas.height;
 const PLAYER_W = 46;
@@ -121,7 +144,7 @@ y: -size,
 size: size,
 color: type.color,
 counted: false,
-speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12),
+speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
 
@@ -136,7 +159,7 @@ y: -24,
 size: 24,
 color: type.color,
 counted: false,
-speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12),
+speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
 beep(330, 0.12, "triangle");
@@ -191,7 +214,7 @@ if (frame % spawnEvery === 0) spawn();
 if (frame % 900 === 450) spawnWave();
 
 level = 1 + Math.floor(score / 150);
-spawnEvery = Math.max(10, 20 - level);
+spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
 if (level > prevLevel) {
 beep(880, 0.15, "square");
 prevLevel = level;
@@ -259,7 +282,7 @@ localStorage.setItem("best", String(best));
 bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
-overlay.querySelector("p").textContent = "Score: " + score + "   Best: " + best;
+overlay.querySelector("p").textContent = "Score: " + score + "   Best: " + best + "   (" + diffName + ")";
 startBtn.textContent = "Restart";
 overlay.style.display = "flex";
 }
