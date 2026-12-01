@@ -472,6 +472,25 @@ speed: 2.6 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });}
 beep(700, 0.12, "square");
 }
+function spawnGrid() {
+waves += 1;
+floaters.push({ x: W / 2 - 30, y: 120, text: "GRID!", life: 1.2 });
+for (let gy = 0; gy < 4; gy++) {
+for (let gx = 0; gx < W; gx += 60) {
+if ((gx / 60 + gy) % 3 === 0) continue;
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: gx,
+y: -24 - gy * 60,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.4 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+}
+beep(587, 0.12, "sawtooth");
+}
 
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
@@ -544,6 +563,7 @@ if (frame % 3000 === 1500) spawnWall();
 if (frame % 3600 === 1800) spawnSpiral();
 if (frame % 4200 === 2100) spawnZigzag();
 if (frame % 5100 === 2550) spawnTunnel();
+if (frame % 5700 === 2850) spawnGrid();
 if (waves > 0 && waves % 10 === 0 && waves !== lastMilestone) {
 lastMilestone = waves;
 floaters.push({ x: W / 2 - 60, y: 150, text: waves + " WAVES!", life: 1.5 });
