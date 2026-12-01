@@ -432,8 +432,6 @@ speed: 2.2 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(494, 0.12, "triangle");
 }
 
-function burst(bx, by, bcolor) {
-}
 function spawnZigzag() {
 waves += 1;
 
