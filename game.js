@@ -505,6 +505,9 @@ else player.vx = 0;
 if (player.vx !== 0 && frame % 3 === 0) {
 particles.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y + PLAYER_H + 2, vx: (Math.random() - 0.5) * 0.6, vy: 0.8 + Math.random() * 0.6, life: 0.5 });
 }
+if (fever && frame % 4 === 0) {
+particles.push({ x: player.x + Math.random() * PLAYER_W, y: PLAYER_Y + PLAYER_H, vx: (Math.random() - 0.5) * 2, vy: 1 + Math.random() * 2, life: 0.7, color: "#ffe14d" });
+}
 player.x += player.vx;
 trail.push(player.x);
 const maxTrail = Math.min(30, 6 + level * 3 + (combo >= 10 ? 6 : combo >= 5 ? 3 : 0));
@@ -656,6 +659,7 @@ beep(1100 + nmStreak * 120, 0.12, "square");
 if (comboTimer > 0) {
 comboTimer -= 1;
 if (comboTimer === 0) { combo = 0; nmStreak = 0; fever = false; }
+if (comboTimer === 0) beep(220, 0.15, "triangle", 0.04);
 }
 if (combo >= 5 && comboTimer === 60) beep(440, 0.08, "square", 0.03);
 if (combo >= 5 && comboTimer === 30) beep(330, 0.08, "square", 0.03);
@@ -754,6 +758,7 @@ ctx.fillStyle = theme.trail;
 for (let i = 0; i < trail.length; i++) {
 ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
+if (fever) ctx.fillStyle = "#ffe14d";
 ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 ctx.globalAlpha = 1;
