@@ -115,6 +115,7 @@ let nearMiss = 0;
 let orbsCollected = 0;
 let shield = false;
 let invulnUntil = 0;
+const trail = [];
 let countdown = 0;
 let doubleUntil = 0;
 let slowUntil = 0;
@@ -273,6 +274,9 @@ slowItem: slowItem,
 magnetItem: magnetItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
+if (shieldItem) floaters.push({ x: W / 2 - 70, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
+if (magnetItem) floaters.push({ x: W / 2 - 70, y: 60, text: "MAGNET ORB INCOMING", life: 1 });
+if (doubleItem) floaters.push({ x: W / 2 - 70, y: 60, text: "2X ORB INCOMING", life: 1 });
 }
 
 function spawnDiagonal() {
@@ -406,6 +410,9 @@ if (player.vx !== 0 && frame % 3 === 0) {
 particles.push({ x: player.x + PLAYER_W / 2, y: PLAYER_Y + PLAYER_H + 2, vx: (Math.random() - 0.5) * 0.6, vy: 0.8 + Math.random() * 0.6, life: 0.5 });
 }
 player.x += player.vx;
+trail.push(player.x);
+const maxTrail = Math.min(24, 6 + level * 3);
+while (trail.length > maxTrail) trail.shift();
 if (wrapOn) {
 if (player.x < -PLAYER_W) player.x = W;
 if (player.x > W) player.x = -PLAYER_W;
@@ -563,11 +570,20 @@ ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
 }
+ctx.fillStyle = "#8be9fd";
+for (let i = 0; i < trail.length; i++) {
+ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
+ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
+}
+ctx.globalAlpha = 1;
 ctx.shadowBlur = 12;
 const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (running) {
+const blinkOff = performance.now() < invulnUntil && Math.floor(performance.now() / 120) % 2 === 0;
+if (!blinkOff) {
 ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
+}
 if (shield) {
 ctx.strokeStyle = "#19e3ff";
 ctx.lineWidth = 3;
