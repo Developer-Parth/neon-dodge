@@ -523,6 +523,30 @@ speed: 2.8 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 }
 beep(660, 0.1, "triangle");
 }
+function spawnCross() {
+waves += 1;
+floaters.push({ x: W / 2 - 30, y: 120, text: "CROSS!", life: 1.2 });
+for (let i = 0; i < 8; i++) {
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: 40 + i * 80,
+y: -24 - i * 50,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.5 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+blocks.push({
+x: W - 64 - i * 80,
+y: -24 - i * 50,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.5 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(720, 0.12, "square");
+}
 
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
@@ -597,6 +621,7 @@ if (frame % 4200 === 2100) spawnZigzag();
 if (frame % 5100 === 2550) spawnTunnel();
 if (frame % 5700 === 2850) spawnGrid();
 if (frame % 6300 === 3150) spawnRain();
+if (frame % 6600 === 3300) spawnCross();
 if (waves > 0 && waves % 10 === 0 && waves !== lastMilestone) {
 lastMilestone = waves;
 floaters.push({ x: W / 2 - 60, y: 150, text: waves + " WAVES!", life: 1.5 });
