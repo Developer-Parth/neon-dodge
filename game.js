@@ -73,6 +73,7 @@ renderBoard();
 nameRow.style.display = "none";
 });
 renderBoard();
+overlay.querySelector("p").textContent = "Dodge the falling blocks. Survive as long as you can. Move: arrows or A/D, P pause, M mute.";
 
 const W = canvas.width;
 const H = canvas.height;
@@ -110,6 +111,7 @@ let dodged = 0;
 let maxCombo = 0;
 let startTime = 0;
 let audioCtx = null;
+let muted = false;
 
 for (let i = 0; i < 70; i++) {
 stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
@@ -119,7 +121,7 @@ bestEl.textContent = best;
 
 function beep(freq, dur, type) {
 try {
-if (!audioCtx) return;
+if (!audioCtx || muted) return;
 const o = audioCtx.createOscillator();
 const g = audioCtx.createGain();
 o.type = type || "square";
@@ -147,6 +149,9 @@ if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
 if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
 if ((e.key === "p" || e.key === "P") && running) {
 paused = !paused;
+}
+if (e.key === "m" || e.key === "M") {
+muted = !muted;
 }
 });
 window.addEventListener("keyup", (e) => {
@@ -390,7 +395,7 @@ flash -= 0.03;
 }
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
-ctx.fillText("Level " + level, 10, 20);
+ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
@@ -399,6 +404,7 @@ ctx.fillStyle = "#8be9fd";
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.textAlign = "left";
+ctx.fillText(muted ? "M: muted" : "M: sound", 10, H - 10);
 if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
