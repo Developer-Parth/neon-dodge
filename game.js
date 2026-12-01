@@ -60,6 +60,9 @@ let frame = 0;
 let spawnEvery = 18;
 let flash = 0;
 let shake = 0;
+let dodged = 0;
+let maxCombo = 0;
+let startTime = 0;
 let audioCtx = null;
 
 for (let i = 0; i < 70; i++) {
@@ -130,6 +133,9 @@ milestone = 0;
 frame = 0;
 spawnEvery = 18;
 flash = 0;
+dodged = 0;
+maxCombo = 0;
+startTime = Date.now();
 running = true;
 paused = false;
 overlay.style.display = "none";
@@ -243,10 +249,12 @@ return;
 }
 if (!b.counted && b.y > PLAYER_Y + PLAYER_H) {
 b.counted = true;
+dodged += 1;
 const dx = Math.max(player.x - (b.x + b.size), b.x - (player.x + PLAYER_W));
 if (dx < 40) {
 combo += 1;
 comboTimer = 180;
+maxCombo = Math.max(maxCombo, combo);
 const bonus = 25 * combo;
 score += bonus;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+" + bonus + (combo > 1 ? " x" + combo : ""), life: 1 });
@@ -282,7 +290,8 @@ localStorage.setItem("best", String(best));
 bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
-overlay.querySelector("p").textContent = "Score: " + score + "   Best: " + best + "   (" + diffName + ")";
+const secs = Math.floor((Date.now() - startTime) / 1000);
+overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo;
 startBtn.textContent = "Restart";
 overlay.style.display = "flex";
 }
