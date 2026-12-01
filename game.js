@@ -1022,6 +1022,8 @@ ctx.fillText("Time " + survived + "s", W - 160, 20);
 ctx.fillText("Best " + best, W - 160, 40);
 if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); }
 if (todayBest > 0) { ctx.fillStyle = "#7fb8c8"; ctx.fillText("Today " + todayBest, W - 160, 80); }
+if (dodged > 0) { ctx.fillStyle = "#9fe08a"; ctx.fillText("Dodged " + dodged, W - 160, 100); }
+if (waves > 0) { ctx.fillStyle = "#c79bff"; ctx.fillText("Wave " + waves, W - 160, 120); }
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
