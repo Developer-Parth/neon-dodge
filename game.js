@@ -710,6 +710,7 @@ paused = false;
 explode();
 lvlFlash = 1;
 shake = 22;
+if (score > Number(localStorage.getItem("best_" + diffName) || 0)) localStorage.setItem("best_" + diffName, String(score));
 totalGames += 1;
 totalDodges += dodged;
 if (score > sessionBest) sessionBest = score;
@@ -725,6 +726,10 @@ localStorage.setItem("best", String(best));
 bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
+const totalOrbs = Number(localStorage.getItem("totalOrbs") || 0) + orbsCollected;
+localStorage.setItem("totalOrbs", String(totalOrbs));
+overlay.querySelector("p").innerHTML += "   Lifetime orbs: " + totalOrbs;
+overlay.querySelector("p").innerHTML += "   Best (" + diffName + "): " + (localStorage.getItem("best_" + diffName) || 0);
 const secs = Math.floor((Date.now() - startTime) / 1000);
 overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected + "   Waves: " + waves + "<br>Lifetime: " + totalGames + " games, " + totalDodges + " blocks dodged";
 nameInput.value = "";
