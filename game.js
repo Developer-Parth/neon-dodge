@@ -771,6 +771,7 @@ ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 ctx.globalAlpha = 1;
 ctx.shadowBlur = 12;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
+if (fever) ctx.fillStyle = Math.floor(frame / 4) % 2 === 0 ? "#ffe14d" : "#ff5a5a";
 if (running) {
 const blinkOff = performance.now() < invulnUntil && Math.floor(performance.now() / 120) % 2 === 0;
 if (!blinkOff) {
@@ -866,6 +867,7 @@ let py = 100;
 if (Date.now() < doubleUntil) { ctx.fillStyle = "#7dff5a"; ctx.fillText("x2 SCORE " + Math.ceil((doubleUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
 if (Date.now() < ghostUntil) { ctx.fillStyle = "#e8f6ff"; ctx.fillText("GHOST " + Math.ceil((ghostUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
 if (Date.now() < magnetUntil) { ctx.fillStyle = "#ff5ad0"; ctx.fillText("MAGNET " + Math.ceil((magnetUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
+if (Date.now() < slowUntil) { ctx.fillStyle = "#ffb14d"; ctx.fillText("SLOW " + Math.ceil((slowUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
 if (shield) { ctx.fillStyle = "#19e3ff"; ctx.fillText("SHIELD", 10, py); }
 }
 if (Date.now() < slowUntil) {
