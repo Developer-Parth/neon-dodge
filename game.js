@@ -435,7 +435,7 @@ function burst(bx, by, bcolor) {
 }
 function spawnZigzag() {
 waves += 1;
-waves += 1;
+
 floaters.push({ x: W / 2 - 40, y: 120, text: "ZIGZAG!", life: 1.2 });
 let zx = 80;
 for (let r = 0; r < 5; r++) {
