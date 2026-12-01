@@ -23,6 +23,7 @@ let player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 let blocks = [];
 let particles = [];
 let stars = [];
+let floaters = [];
 let score = 0;
 let level = 1;
 let prevLevel = 1;
@@ -93,6 +94,7 @@ initAudio();
 player = { x: W / 2 - PLAYER_W / 2, vx: 0 };
 blocks = [];
 particles = [];
+floaters = [];
 score = 0;
 level = 1;
 prevLevel = 1;
@@ -113,6 +115,7 @@ x: rand(0, W - size),
 y: -size,
 size: size,
 color: type.color,
+counted: false,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12),
 });
 }
@@ -152,6 +155,14 @@ st.x = rand(0, W);
 }
 }
 
+function updateFloaters() {
+for (const f of floaters) {
+f.y -= 0.6;
+f.life -= 0.02;
+}
+floaters = floaters.filter((f) => f.life > 0);
+}
+
 function update() {
 frame++;
 if (frame % spawnEvery === 0) spawn();
@@ -183,6 +194,15 @@ b.y + b.size > PLAYER_Y
 ) {
 endGame();
 return;
+}
+if (!b.counted && b.y > PLAYER_Y + PLAYER_H) {
+b.counted = true;
+const dx = Math.max(player.x - (b.x + b.size), b.x - (player.x + PLAYER_W));
+if (dx < 40) {
+score += 25;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+25", life: 1 });
+beep(990, 0.07, "sine");
+}
 }
 }
 
@@ -235,6 +255,13 @@ ctx.fillStyle = "#ff3860";
 ctx.fillRect(p.x, p.y, 4, 4);
 }
 ctx.globalAlpha = 1;
+for (const f of floaters) {
+ctx.globalAlpha = Math.max(0, f.life);
+ctx.fillStyle = "#8be9fd";
+ctx.font = "bold 16px sans-serif";
+ctx.fillText(f.text, f.x, f.y);
+}
+ctx.globalAlpha = 1;
 if (flash > 0) {
 ctx.fillStyle = "rgba(255, 56, 96, " + (flash * 0.35) + ")";
 ctx.fillRect(0, 0, W, H);
@@ -254,6 +281,7 @@ function loop() {
 if (running && !paused) update();
 updateParticles();
 updateStars();
+updateFloaters();
 draw();
 requestAnimationFrame(loop);
 }
