@@ -455,6 +455,8 @@ if (zx > W - 60) zx = W - 60;
 }
 beep(600, 0.12, "triangle");
 }
+}
+function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
 particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
 }
