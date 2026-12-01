@@ -153,6 +153,9 @@ paused = !paused;
 if (e.key === "m" || e.key === "M") {
 muted = !muted;
 }
+if (!running && e.key === "Enter" && document.activeElement !== nameInput) {
+startGame();
+}
 });
 window.addEventListener("keyup", (e) => {
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
@@ -209,6 +212,7 @@ speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diff
 
 function spawnWave() {
 const gapX = rand(60, W - 60);
+floaters.push({ x: W / 2 - 30, y: 120, text: "WAVE!", life: 1.2 });
 for (let x = 0; x < W; x += 34) {
 if (Math.abs(x + 12 - gapX) < 70) continue;
 const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
