@@ -117,6 +117,7 @@ let nearMiss = 0;
 let nmStreak = 0;
 let orbsCollected = 0;
 let shield = false;
+let ghostUntil = 0;
 let invulnUntil = 0;
 const trail = [];
 let countdown = 0;
@@ -265,11 +266,12 @@ const doubleItem = !bonus && !shieldItem && !mega && Math.random() < 0.04;
 const slowItem = !bonus && !shieldItem && !mega && !doubleItem && Math.random() < 0.04;
 const magnetItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && Math.random() < Math.min(0.08, 0.03 + level * 0.003);
 const bombItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && !magnetItem && Math.random() < 0.03;
+const ghostItem = !bonus && !shieldItem && !mega && !doubleItem && !slowItem && !magnetItem && !bombItem && Math.random() < 0.03;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: bonus || shieldItem || mega || doubleItem || slowItem || magnetItem || bombItem ? 18 : size,
-color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : magnetItem ? "#ff5ad0" : bombItem ? "#ff3860" : type.color,
+size: bonus || shieldItem || mega || doubleItem || slowItem || magnetItem || bombItem || ghostItem ? 18 : size,
+color: bonus ? "#ffe14d" : shieldItem ? "#19e3ff" : mega ? "#b26bff" : doubleItem ? "#7dff5a" : slowItem ? "#ffb14d" : magnetItem ? "#ff5ad0" : bombItem ? "#ff3860" : ghostItem ? "#e8f6ff" : type.color,
 counted: false,
 bonus: bonus,
 shieldItem: shieldItem,
@@ -278,12 +280,14 @@ doubleItem: doubleItem,
 slowItem: slowItem,
 magnetItem: magnetItem,
 bombItem: bombItem,
+ghostItem: ghostItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 if (shieldItem) floaters.push({ x: W / 2 - 70, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
 if (magnetItem) floaters.push({ x: W / 2 - 70, y: 60, text: "MAGNET ORB INCOMING", life: 1 });
 if (doubleItem) floaters.push({ x: W / 2 - 70, y: 60, text: "2X ORB INCOMING", life: 1 });
 if (bombItem) floaters.push({ x: W / 2 - 70, y: 60, text: "BOMB ORB INCOMING", life: 1 });
+if (ghostItem) floaters.push({ x: W / 2 - 70, y: 60, text: "GHOST ORB INCOMING", life: 1 });
 }
 
 function spawnDiagonal() {
@@ -493,7 +497,7 @@ const slowMul = Date.now() < slowUntil ? 0.5 : 1;
 for (const b of blocks) b.y += b.speed * slowMul;
 if (Date.now() < magnetUntil) {
 for (const b of blocks) {
-if (b.bonus || b.shieldItem || b.mega || b.doubleItem || b.slowItem || b.magnetItem || b.bombItem) {
+if (b.bonus || b.shieldItem || b.mega || b.doubleItem || b.slowItem || b.magnetItem || b.bombItem || b.ghostItem) {
 const targetX = player.x + PLAYER_W / 2 - b.size / 2;
 b.x += (targetX - b.x) * 0.06;
 }
@@ -542,7 +546,7 @@ b.y = H + 999;
 } else if (b.bombItem) {
 let blasted = 0;
 for (const hb of blocks) {
-if (!hb.bonus && !hb.shieldItem && !hb.mega && !hb.doubleItem && !hb.slowItem && !hb.magnetItem && !hb.bombItem && hb.y > 0 && hb.y < H) {
+if (!hb.bonus && !hb.shieldItem && !hb.mega && !hb.doubleItem && !hb.slowItem && !hb.magnetItem && !hb.bombItem && !hb.ghostItem && hb.y > 0 && hb.y < H) {
 burst(hb.x, hb.y, hb.color);
 hb.y = H + 999;
 blasted += 1;
@@ -552,6 +556,12 @@ score += blasted * 10;
 floaters.push({ x: W / 2 - 60, y: H / 2 - 60, text: "BOMB! +" + blasted * 10, life: 1.5 });
 shake = Math.max(shake, 18);
 beep(90, 0.4, "sawtooth");
+b.y = H + 999;
+} else if (b.ghostItem) {
+ghostUntil = Date.now() + 5000;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "GHOST 5s", life: 1.2 });
+beep(500, 0.2, "sine");
+burst(b.x, PLAYER_Y, "#e8f6ff");
 b.y = H + 999;
 } else if (b.shieldItem) {
 shield = true;
@@ -570,7 +580,7 @@ b.y = H + 999;
 b.y = H + 999;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "GRACE!", life: 0.8 });
 beep(880, 0.1, "triangle");
-} else {
+} else if (Date.now() >= ghostUntil) {
 endGame();
 return;
 }
@@ -685,6 +695,11 @@ ctx.strokeStyle = "#19e3ff";
 ctx.lineWidth = 3;
 ctx.strokeRect(player.x - 4, PLAYER_Y - 4, PLAYER_W + 8, PLAYER_H + 8);
 }
+if (Date.now() < ghostUntil) {
+ctx.strokeStyle = "#e8f6ff";
+ctx.lineWidth = 2;
+ctx.strokeRect(player.x - 7, PLAYER_Y - 7, PLAYER_W + 14, PLAYER_H + 14);
+}
 }
 for (const b of blocks) {
 if (b.y < 0 && b.speed > 3.5) {
@@ -701,7 +716,7 @@ ctx.fill();
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
-if (b.bonus || b.shieldItem || b.mega || b.bombItem) {
+if (b.bonus || b.shieldItem || b.mega || b.bombItem || b.ghostItem) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
 ctx.fill();
