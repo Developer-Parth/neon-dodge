@@ -36,6 +36,7 @@ let paused = false;
 let frame = 0;
 let spawnEvery = 18;
 let flash = 0;
+let shake = 0;
 let audioCtx = null;
 
 for (let i = 0; i < 70; i++) {
@@ -226,6 +227,7 @@ comboTimer = 180;
 const bonus = 25 * combo;
 score += bonus;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 24, text: "+" + bonus + (combo > 1 ? " x" + combo : ""), life: 1 });
+shake = Math.max(shake, 5);
 beep(990, 0.07, "sine");
 }
 }
@@ -249,6 +251,7 @@ running = false;
 paused = false;
 explode();
 flash = 1;
+shake = 22;
 beep(140, 0.5, "sawtooth");
 if (score > best) {
 best = score;
@@ -263,6 +266,12 @@ overlay.style.display = "flex";
 
 function draw() {
 ctx.clearRect(0, 0, W, H);
+ctx.save();
+if (shake > 0) {
+ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+shake *= 0.88;
+if (shake < 0.4) shake = 0;
+}
 ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
@@ -304,6 +313,7 @@ ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
 ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
 }
+ctx.restore();
 }
 
 function loop() {
