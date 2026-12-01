@@ -118,6 +118,8 @@ let nmStreak = 0;
 let orbsCollected = 0;
 let shield = false;
 let ghostUntil = 0;
+let rainUntil = 0;
+let nextRainAt = 0;
 let invulnUntil = 0;
 const trail = [];
 let countdown = 0;
@@ -631,6 +633,10 @@ if (m > milestone) {
 milestone = m;
 beep(660, 0.1, "triangle");
 }
+if (running && Date.now() > nextRainAt) {
+rainUntil = Date.now() + 8000;
+nextRainAt = Date.now() + 45000;
+}
 }
 
 function endGame() {
@@ -674,6 +680,31 @@ if (shake < 0.4) shake = 0;
 ctx.fillStyle = "rgba(139, 233, 253, 0.45)";
 for (const st of stars) {
 ctx.fillRect(st.x, st.y, st.s, st.s);
+}
+if (level >= 5) {
+ctx.strokeStyle = "rgba(139, 233, 253, 0.18)";
+ctx.lineWidth = 2;
+const lineCount = Math.min(6, level - 4);
+for (let i = 0; i < lineCount; i++) {
+const sx = (i * 173 + frame * 7) % W;
+const sy = (i * 271 + frame * 22) % H;
+ctx.beginPath();
+ctx.moveTo(sx, sy);
+ctx.lineTo(sx - 6, sy + 26);
+ctx.stroke();
+}
+}
+if (Date.now() < rainUntil) {
+ctx.strokeStyle = "rgba(139, 233, 253, 0.22)";
+ctx.lineWidth = 1;
+for (let i = 0; i < 40; i++) {
+const rx = (i * 97 + frame * 2) % W;
+const ry = (i * 211 + frame * 30) % H;
+ctx.beginPath();
+ctx.moveTo(rx, ry);
+ctx.lineTo(rx - 3, ry + 14);
+ctx.stroke();
+}
 }
 const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 ctx.fillStyle = "#8be9fd";
