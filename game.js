@@ -109,6 +109,7 @@ let spawnEvery = 18;
 let flash = 0;
 let shake = 0;
 let dodged = 0;
+let waves = 0;
 let nearMiss = 0;
 let orbsCollected = 0;
 let shield = false;
@@ -262,8 +263,26 @@ speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diff
 });
 }
 
+function spawnDiagonal() {
+waves += 1;
+const goRight = Math.random() < 0.5;
+floaters.push({ x: W / 2 - 40, y: 120, text: "DIAGONAL!", life: 1.2 });
+for (let i = 0; i < 6; i++) {
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: goRight ? 40 + i * 60 : W - 64 - i * 60,
+y: -24 - i * 34,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.3 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(600, 0.12, "triangle");
+}
 function spawnV() {
 const cxv = rand(80, W - 80);
+waves += 1;
 floaters.push({ x: W / 2 - 40, y: 120, text: "FORMATION!", life: 1.2 });
 for (let i = 0; i < 5; i++) {
 const off = i - 2;
@@ -281,6 +300,7 @@ beep(520, 0.12, "triangle");
 }
 function spawnWave() {
 const gapX = rand(60, W - 60);
+waves += 1;
 floaters.push({ x: W / 2 - 30, y: 120, text: "WAVE!", life: 1.2 });
 for (let x = 0; x < W; x += 34) {
 if (Math.abs(x + 12 - gapX) < 70) continue;
@@ -355,6 +375,7 @@ frame++;
 if (frame % spawnEvery === 0) spawn();
 if (frame % 900 === 450) spawnWave();
 if (frame % 1500 === 750) spawnV();
+if (frame % 2100 === 1050) spawnDiagonal();
 
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
@@ -482,7 +503,7 @@ bestEl.textContent = best;
 }
 overlay.querySelector("h1").textContent = "Game Over";
 const secs = Math.floor((Date.now() - startTime) / 1000);
-overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected;
+overlay.querySelector("p").innerHTML = "Score: " + score + "   Best: " + best + "   (" + diffName + ")<br>Time: " + secs + "s   Dodged: " + dodged + "   Max combo: x" + maxCombo + "   Near misses: " + nearMiss + "   Orbs: " + orbsCollected + "   Waves: " + waves;
 nameInput.value = "";
 nameRow.style.display = score > 0 ? "flex" : "none";
 startBtn.textContent = "Restart";
@@ -560,6 +581,10 @@ if (Date.now() < slowUntil) {
 ctx.fillStyle = "#ffb14d";
 ctx.fillText("SLOW " + Math.ceil((slowUntil - Date.now()) / 1000) + "s", W - 70, 80);
 ctx.fillStyle = "#8be9fd";
+}
+if (Date.now() < doubleUntil) {
+ctx.fillStyle = "rgba(125, 255, 90, 0.07)";
+ctx.fillRect(0, 0, W, H);
 }
 if (Date.now() < doubleUntil) {
 ctx.fillStyle = "#7dff5a";
