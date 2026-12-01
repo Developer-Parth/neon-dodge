@@ -137,6 +137,7 @@ const THEMES = [
 { name: "PULSE", star: "rgba(255, 90, 208, 0.45)", trail: "#ff5ad0" },
 ];
 let survived = 0;
+let lastSurvMs = 0;
 let maxCombo = 0;
 let fever = false;
 let bestCombo = Number(localStorage.getItem("bestCombo") || 0);
@@ -157,7 +158,7 @@ if (muted || paused || !running || document.hidden || countdown > 0) return;
 const f = MUSIC[musicStep % MUSIC.length];
 musicStep++;
 if (f > 0) beep(f, 0.12, "triangle", 0.025);
-}, 220);
+}, Math.max(110, 220 - (level - 1) * 12));
 }
 function stopMusic() {
 if (musicTimer) {
@@ -253,6 +254,7 @@ flash = 0;
 dodged = 0;
 nearMiss = 0;
 survived = 0;
+lastSurvMs = 0;
 orbsCollected = 0;
 shield = false;
 maxCombo = 0;
@@ -478,6 +480,7 @@ if (frame % 3600 === 1800) spawnSpiral();
 level = 1 + Math.floor(score / 150);
 spawnEvery = Math.max(10, Math.round((20 - level) / diffMult));
 if (level > prevLevel) {
+startMusic();
 beep(660 + level * 60, 0.15, "square");
 lvlFlash = 1;
 floaters.push({ x: W / 2 - 40, y: H / 2 - 40, text: "LEVEL " + level, life: 1.5 });
@@ -641,6 +644,13 @@ if (comboTimer === 0) { combo = 0; nmStreak = 0; fever = false; }
 }
 score += (Date.now() < doubleUntil ? 2 : 1) * (fever ? 3 : 1);
 survived = Math.floor((Date.now() - startTime) / 1000);
+const survMs = Math.floor(survived / 30);
+if (survMs > lastSurvMs) {
+lastSurvMs = survMs;
+score += 150;
+floaters.push({ x: W / 2 - 60, y: H / 2 - 110, text: "SURVIVED " + survMs * 30 + "s +150", life: 1.4 });
+beep(990, 0.15, "triangle");
+}
 scoreEl.textContent = score;
 const m = Math.floor(score / 200);
 if (m > milestone) {
