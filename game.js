@@ -548,6 +548,23 @@ speed: 2.5 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 beep(720, 0.12, "square");
 }
 
+function spawnSine() {
+waves += 1;
+floaters.push({ x: W / 2 - 30, y: 120, text: "SINE!", life: 1.2 });
+for (let i = 0; i < 10; i++) {
+const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+blocks.push({
+x: (Math.sin(i * 0.8) * 0.5 + 0.5) * (W - 24),
+y: -24 - i * 70,
+size: 24,
+color: type.color,
+counted: false,
+speed: 2.6 * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
+});
+}
+beep(640, 0.12, "triangle");
+}
+
 function burst(bx, by, bcolor) {
 for (let i = 0; i < 10; i++) {
 particles.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 0.6, color: bcolor });
@@ -622,6 +639,7 @@ if (frame % 5100 === 2550) spawnTunnel();
 if (frame % 5700 === 2850) spawnGrid();
 if (frame % 6300 === 3150) spawnRain();
 if (frame % 6600 === 3300) spawnCross();
+if (frame % 7200 === 3600) spawnSine();
 if (waves > 0 && waves % 10 === 0 && waves !== lastMilestone) {
 lastMilestone = waves;
 floaters.push({ x: W / 2 - 60, y: 150, text: waves + " WAVES!", life: 1.5 });
@@ -1003,6 +1021,7 @@ ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 ctx.fillText("Time " + survived + "s", W - 160, 20);
 ctx.fillText("Best " + best, W - 160, 40);
 if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); }
+if (todayBest > 0) { ctx.fillStyle = "#7fb8c8"; ctx.fillText("Today " + todayBest, W - 160, 80); }
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.fillText("Combo x" + combo, 10, 40);
