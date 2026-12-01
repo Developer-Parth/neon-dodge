@@ -850,6 +850,11 @@ ctx.fillText("Session best " + sessionBest, 10, 80);
 }
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
+let py = 100;
+if (Date.now() < doubleUntil) { ctx.fillStyle = "#7dff5a"; ctx.fillText("x2 SCORE " + Math.ceil((doubleUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
+if (Date.now() < ghostUntil) { ctx.fillStyle = "#e8f6ff"; ctx.fillText("GHOST " + Math.ceil((ghostUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
+if (Date.now() < magnetUntil) { ctx.fillStyle = "#ff5ad0"; ctx.fillText("MAGNET " + Math.ceil((magnetUntil - Date.now()) / 1000) + "s", 10, py); py += 16; }
+if (shield) { ctx.fillStyle = "#19e3ff"; ctx.fillText("SHIELD", 10, py); }
 }
 if (Date.now() < slowUntil) {
 ctx.fillStyle = "rgba(255, 177, 77, 0.08)";
@@ -895,6 +900,7 @@ ctx.fillText("FEVER x3", W - 70, 160);
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.fillText("Next level at " + level * 150 + " pts", W / 2 - 70, 20);
+ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.textAlign = "left";
 if (combo > 1 && comboTimer > 0) {
 ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
