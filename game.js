@@ -212,12 +212,14 @@ overlay.style.display = "none";
 function spawn() {
 const size = rand(18, 34);
 const type = BLOCK_TYPES[Math.floor(Math.random() * BLOCK_TYPES.length)];
+const bonus = Math.random() < 0.1;
 blocks.push({
 x: rand(0, W - size),
 y: -size,
-size: size,
-color: type.color,
+size: bonus ? 16 : size,
+color: bonus ? "#ffe14d" : type.color,
 counted: false,
+bonus: bonus,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 }
@@ -317,8 +319,15 @@ b.x + b.size > player.x &&
 b.y < PLAYER_Y + PLAYER_H &&
 b.y + b.size > PLAYER_Y
 ) {
+if (b.bonus) {
+score += 100;
+floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "BONUS +100", life: 1 });
+beep(1560, 0.12, "triangle");
+b.y = H + 999;
+} else {
 endGame();
 return;
+}
 }
 if (!b.counted && b.y > PLAYER_Y + PLAYER_H) {
 b.counted = true;
@@ -400,7 +409,13 @@ ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
+if (b.bonus) {
+ctx.beginPath();
+ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
+ctx.fill();
+} else {
 ctx.fillRect(b.x, b.y, b.size, b.size);
+}
 }
 ctx.shadowBlur = 0;
 for (const p of particles) {
