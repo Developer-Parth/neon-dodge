@@ -1110,17 +1110,29 @@ ctx.lineWidth = 6;
 ctx.strokeRect(3, 3, W - 6, H - 6);
 ctx.fillStyle = "#ff5a5a";
 ctx.font = "bold 14px sans-serif";
+ctx.shadowColor = "#ff5a5a";
+ctx.shadowBlur = 8;
 ctx.fillText("FEVER x3", W - 70, 160);
+ctx.shadowBlur = 0;
 }
 ctx.textAlign = "right";
+ctx.shadowColor = "#8be9fd";
+ctx.shadowBlur = 8;
 ctx.fillText("Score " + score, W - 10, 20);
 ctx.fillText("Wave " + waves, W - 10, 40);
+ctx.shadowBlur = 0;
 ctx.textAlign = "left";
+ctx.shadowColor = "#8be9fd";
+ctx.shadowBlur = 4;
 ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 44);
+ctx.shadowBlur = 0;
 if (wrapOn) {
+ctx.shadowColor = "#8be9fd";
+ctx.shadowBlur = 6;
 ctx.fillStyle = "#8be9fd";
 ctx.fillText("< WRAP >", 10, H - 10);
 ctx.fillText("< WRAP >", W - 80, H - 10);
+ctx.shadowBlur = 0;
 }
 if (combo > 1 && comboTimer > 0) {
 ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
