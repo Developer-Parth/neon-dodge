@@ -193,10 +193,7 @@ if (!muted) bgm.play().catch(function () {});
 }
 function stopMusic() {
 bgm.pause();
-if (musicTimer) {
-clearInterval(musicTimer);
-musicTimer = null;
-}
+
 }
 function beep(freq, dur, type, vol) {
 try {
