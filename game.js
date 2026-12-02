@@ -189,7 +189,7 @@ function syncMusic() { if (muted || paused || !running) { bgm.pause(); return; }
 
 function startMusic() {
 stopMusic();
-if (!muted) bgm.play().catch(function () {}); retu
+if (!muted) bgm.play().catch(function () {});
 }
 function stopMusic() {
 bgm.pause();
