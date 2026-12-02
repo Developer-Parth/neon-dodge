@@ -1144,7 +1144,6 @@ ctx.textAlign = "right";
 ctx.shadowColor = "#8be9fd";
 ctx.shadowBlur = 8;
 ctx.fillText("Score " + score, W - 10, 20);
-ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.shadowBlur = 0;
 ctx.textAlign = "left";
 ctx.shadowColor = "#8be9fd";
