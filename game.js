@@ -336,11 +336,11 @@ bombItem: bombItem,
 ghostItem: ghostItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
-if (shieldItem) floaters.push({ x: W / 2 - 70, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
-if (magnetItem) floaters.push({ x: W / 2 - 70, y: 80, text: "MAGNET ORB INCOMING", life: 1 });
-if (doubleItem) floaters.push({ x: W / 2 - 70, y: 100, text: "2X ORB INCOMING", life: 1 });
-if (bombItem) floaters.push({ x: W / 2 - 70, y: 120, text: "BOMB ORB INCOMING", life: 1 });
-if (ghostItem) floaters.push({ x: W / 2 - 70, y: 140, text: "GHOST ORB INCOMING", life: 1 });
+if (shieldItem) floaters.push({ x: W / 2 - 130, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
+if (magnetItem) floaters.push({ x: W / 2 - 130, y: 80, text: "MAGNET ORB INCOMING", life: 1 });
+if (doubleItem) floaters.push({ x: W / 2 - 130, y: 100, text: "2X ORB INCOMING", life: 1 });
+if (bombItem) floaters.push({ x: W / 2 - 130, y: 120, text: "BOMB ORB INCOMING", life: 1 });
+if (ghostItem) floaters.push({ x: W / 2 - 130, y: 140, text: "GHOST ORB INCOMING", life: 1 });
 }
 
 function spawnDiagonal() {
@@ -1035,7 +1035,7 @@ for (const f of floaters) {
 ctx.globalAlpha = Math.max(0, f.life);
 ctx.fillStyle = "#8be9fd";
 ctx.shadowColor = "#8be9fd";
-ctx.shadowBlur = 6;
+ctx.shadowBlur = 8;
 ctx.font = "bold 16px sans-serif";
 ctx.fillText(f.text, f.x, f.y);
 }
@@ -1179,13 +1179,19 @@ if (countdown > 0 && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "bold 64px sans-serif";
 ctx.textAlign = "center";
+ctx.shadowColor = "#ffffff";
+ctx.shadowBlur = 12;
 ctx.fillText(String(Math.ceil(countdown / 60)), W / 2, H / 2);
+ctx.shadowBlur = 0;
 ctx.textAlign = "left";
 }
 if (paused && running) {
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
+ctx.shadowColor = "#ffffff";
+ctx.shadowBlur = 10;
 ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
+ctx.shadowBlur = 0;
 ctx.fillText("Score " + score + "   Combo x" + combo + "   Dodged " + dodged, W / 2 - 140, H / 2 + 28);
 ctx.font = "16px sans-serif";
 ctx.fillText("Score " + score + "   Time " + survived + "s   Dodged " + dodged + "   Best combo x" + maxCombo, W / 2 - 150, H / 2 + 30);
