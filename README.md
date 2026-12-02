@@ -40,6 +40,9 @@ then open http://127.0.0.1:8080/.
 - CREDITS.md - asset licenses and sources
 
 
+## Run locally
+Open index.html in any modern browser. No build step and no dependencies.
+
 ## Credits
 
 All sprite art is original work by Parth, released under CC0 1.0. See [CREDITS.md](CREDITS.md). Music: "Synthwave House Loop" by Fupi (CC0). Sound effects: Kenney Sci-Fi Sounds (CC0).
