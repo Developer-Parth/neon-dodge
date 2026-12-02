@@ -2,6 +2,8 @@
 
 A small browser arcade game. Move the paddle, dodge the falling blocks, survive as long as you can.
 
+**Play it online:** https://developer-parth.github.io/neon-dodge/
+
 ![Gameplay screenshot](screenshot.png)
 
 ## Features
