@@ -1054,10 +1054,14 @@ ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 ctx.fillText("Time " + survived + "s", W - 160, 20);
 ctx.fillText("Best " + best, W - 160, 40);
 ctx.shadowBlur = 0;
-if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); }
-if (todayBest > 0) { ctx.fillStyle = "#7fb8c8"; ctx.fillText("Today " + todayBest, W - 160, 80); }
-if (dodged > 0) { ctx.fillStyle = "#9fe08a"; ctx.fillText("Dodged " + dodged, W - 160, 100); }
-if (waves > 0) { ctx.fillStyle = "#c79bff"; ctx.fillText("Wave " + waves, W - 160, 120); }
+ctx.shadowColor = "#ffb14d"; ctx.shadowBlur = 6;
+ if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); ctx.shadowBlur = 0; }
+ctx.shadowColor = "#7fb8c8"; ctx.shadowBlur = 6;
+if (todayBest > 0) { ctx.fillStyle = "#7fb8c8"; ctx.fillText("Today " + todayBest, W - 160, 80); ctx.shadowBlur = 0; }
+ctx.shadowColor = "#9fe08a"; ctx.shadowBlur = 6;
+if (dodged > 0) { ctx.fillStyle = "#9fe08a"; ctx.fillText("Dodged " + dodged, W - 160, 100); ctx.shadowBlur = 0; }
+ctx.shadowColor = "#c79bff"; ctx.shadowBlur = 6;
+if (waves > 0) { ctx.fillStyle = "#c79bff"; ctx.fillText("Wave " + waves, W - 160, 120); ctx.shadowBlur = 0; }
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
 ctx.shadowColor = "#ffe14d";
