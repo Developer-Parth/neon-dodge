@@ -1048,19 +1048,28 @@ flash -= 0.03;
 }
 ctx.fillStyle = "#8be9fd";
 ctx.font = "14px sans-serif";
+ctx.shadowColor = "#8be9fd";
+ctx.shadowBlur = 6;
 ctx.fillText("Level " + level + " - " + diffName, 10, 20);
 ctx.fillText("Time " + survived + "s", W - 160, 20);
 ctx.fillText("Best " + best, W - 160, 40);
+ctx.shadowBlur = 0;
 if (nmStreak > 1) { ctx.fillStyle = "#ffb14d"; ctx.fillText("NM x" + nmStreak, W - 160, 60); }
 if (todayBest > 0) { ctx.fillStyle = "#7fb8c8"; ctx.fillText("Today " + todayBest, W - 160, 80); }
 if (dodged > 0) { ctx.fillStyle = "#9fe08a"; ctx.fillText("Dodged " + dodged, W - 160, 100); }
 if (waves > 0) { ctx.fillStyle = "#c79bff"; ctx.fillText("Wave " + waves, W - 160, 120); }
 if (combo > 1) {
 ctx.fillStyle = "#ffe14d";
+ctx.shadowColor = "#ffe14d";
+ctx.shadowBlur = 6;
 ctx.fillText("Combo x" + combo, 10, 40);
 ctx.fillText("Best combo x" + bestCombo, 10, 60);
+ctx.shadowBlur = 0;
 if (sessionBest > 0) {
+ctx.shadowColor = "#ffe14d";
+ctx.shadowBlur = 6;
 ctx.fillText("Session best " + sessionBest, 10, 80);
+ctx.shadowBlur = 0;
 }
 ctx.fillRect(10, 46, (comboTimer / 180) * 60, 4);
 ctx.fillStyle = "#8be9fd";
@@ -1086,22 +1095,34 @@ ctx.fillRect(0, 0, W, H);
 }
 if (Date.now() < doubleUntil) {
 ctx.fillStyle = "#7dff5a";
+ctx.shadowColor = "#7dff5a";
+ctx.shadowBlur = 6;
 ctx.fillText("x2 " + Math.ceil((doubleUntil - Date.now()) / 1000) + "s", W - 70, 60);
+ctx.shadowBlur = 0;
 ctx.fillStyle = "#8be9fd";
 }
 if (Date.now() < magnetUntil) {
 ctx.fillStyle = "#ff5ad0";
+ctx.shadowColor = "#ff5ad0";
+ctx.shadowBlur = 6;
 ctx.fillText("MAGNET " + Math.ceil((magnetUntil - Date.now()) / 1000) + "s", W - 70, 100);
+ctx.shadowBlur = 0;
 ctx.fillStyle = "#8be9fd";
 }
 if (Date.now() < ghostUntil) {
 ctx.fillStyle = "#e8f6ff";
+ctx.shadowColor = "#e8f6ff";
+ctx.shadowBlur = 6;
 ctx.fillText("GHOST " + Math.ceil((ghostUntil - Date.now()) / 1000) + "s", W - 70, 120);
+ctx.shadowBlur = 0;
 ctx.fillStyle = "#8be9fd";
 }
 if (shield) {
 ctx.fillStyle = "#19e3ff";
+ctx.shadowColor = "#19e3ff";
+ctx.shadowBlur = 6;
 ctx.fillText("SHIELD", W - 70, 140);
+ctx.shadowBlur = 0;
 ctx.fillStyle = "#8be9fd";
 }
 if (fever) {
