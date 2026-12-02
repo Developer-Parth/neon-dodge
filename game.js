@@ -186,6 +186,7 @@ stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
 bestEl.textContent = best;
 const bgm = new Audio("assets/audio/synthwave-house-loop.ogg"); bgm.loop = true; bgm.volume = 0.3;
 function sfx(n) { if (muted) return; const a = new Audio("assets/audio/" + n + ".ogg"); a.volume = 0.5; a.play().catch(function () {}); }
+function syncMusic() { if (muted || paused || !running) { bgm.pause(); return; } bgm.play().catch(function () {}); }
 
 function startMusic() {
 stopMusic();
@@ -240,9 +241,11 @@ if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
 if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
 if (e.key === "Escape" && running) {
 paused = true;
+syncMusic();
 }
 if ((e.key === "p" || e.key === "P") && running) {
 paused = !paused;
+syncMusic();
 }
 if (e.key === "x" || e.key === "X") {
 wrapOn = !wrapOn;
@@ -252,6 +255,7 @@ beep(wrapOn ? 700 : 400, 0.08);
 if (e.key === "m" || e.key === "M") {
 muted = !muted;
 localStorage.setItem("muted", muted ? "1" : "0");
+syncMusic();
 }
 if (!running && e.key === "Enter" && document.activeElement !== nameInput) {
 startGame();
@@ -268,6 +272,7 @@ if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false
 
 function handleTouch(e) {
 e.preventDefault();
+if (paused && running) { paused = false; syncMusic(); return; }
 const t = e.touches[0];
 const rect = canvas.getBoundingClientRect();
 const x = (t.clientX - rect.left) * (W / rect.width);
@@ -1198,15 +1203,16 @@ ctx.shadowBlur = 0;
 ctx.textAlign = "left";
 }
 if (paused && running) {
+ctx.fillStyle = "rgba(5, 5, 10, 0.7)";ctx.fillRect(0, 0, W, H);
 ctx.fillStyle = "#ffffff";
 ctx.font = "28px sans-serif";
 ctx.shadowColor = "#ffffff";
 ctx.shadowBlur = 10;
 ctx.fillText("Paused - press P", W / 2 - 90, H / 2);
 ctx.shadowBlur = 0;
-ctx.fillText("Score " + score + "   Combo x" + combo + "   Dodged " + dodged, W / 2 - 140, H / 2 + 28);
 ctx.font = "16px sans-serif";
 ctx.fillText("Score " + score + "   Time " + survived + "s   Dodged " + dodged + "   Best combo x" + maxCombo, W / 2 - 150, H / 2 + 30);
+ctx.fillText("Press P or tap to resume", W / 2 - 100, H / 2 + 60);
 }
 ctx.restore();
 }
