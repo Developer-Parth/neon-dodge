@@ -337,10 +337,10 @@ ghostItem: ghostItem,
 speed: (2 + Math.random() * 2) * type.speedMul * (1 + (level - 1) * 0.12) * diffMult,
 });
 if (shieldItem) floaters.push({ x: W / 2 - 70, y: 60, text: "SHIELD ORB INCOMING", life: 1 });
-if (magnetItem) floaters.push({ x: W / 2 - 70, y: 60, text: "MAGNET ORB INCOMING", life: 1 });
-if (doubleItem) floaters.push({ x: W / 2 - 70, y: 60, text: "2X ORB INCOMING", life: 1 });
-if (bombItem) floaters.push({ x: W / 2 - 70, y: 60, text: "BOMB ORB INCOMING", life: 1 });
-if (ghostItem) floaters.push({ x: W / 2 - 70, y: 60, text: "GHOST ORB INCOMING", life: 1 });
+if (magnetItem) floaters.push({ x: W / 2 - 70, y: 80, text: "MAGNET ORB INCOMING", life: 1 });
+if (doubleItem) floaters.push({ x: W / 2 - 70, y: 100, text: "2X ORB INCOMING", life: 1 });
+if (bombItem) floaters.push({ x: W / 2 - 70, y: 120, text: "BOMB ORB INCOMING", life: 1 });
+if (ghostItem) floaters.push({ x: W / 2 - 70, y: 140, text: "GHOST ORB INCOMING", life: 1 });
 }
 
 function spawnDiagonal() {
@@ -1105,7 +1105,7 @@ ctx.fillText("FEVER x3", W - 70, 160);
 }
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
-ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 30);
+ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 44);
 ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.textAlign = "left";
 if (wrapOn) {
