@@ -189,13 +189,7 @@ function syncMusic() { if (muted || paused || !running) { bgm.pause(); return; }
 
 function startMusic() {
 stopMusic();
-if (!muted) bgm.play().catch(function () {}); return;
-musicTimer = setInterval(function () {
-if (muted || paused || !running || document.hidden || countdown > 0) return;
-const f = MUSIC[musicStep % MUSIC.length];
-musicStep++;
-if (f > 0) beep(f, 0.12, "triangle", 0.025);
-}, Math.max(110, 220 - (level - 1) * 12));
+if (!muted) bgm.play().catch(function () {}); retu
 }
 function stopMusic() {
 bgm.pause();
