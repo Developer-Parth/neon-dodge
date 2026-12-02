@@ -998,6 +998,7 @@ ctx.fillRect(b.x, 0, b.size, 3);
 }
 }
 for (const b of blocks) {
+ctx.shadowBlur = 10;
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
 if (!drawSprite(spriteFor(b), b.x, b.y, b.size, b.size, 1.5)) {
