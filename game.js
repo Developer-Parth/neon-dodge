@@ -784,7 +784,6 @@ beep(720, 0.15, "sine");
 burst(b.x, PLAYER_Y, "#19e3ff");
 b.y = H + 999;
 sfx("levelup");
-
 } else if (shield) {
 shield = false;
 invulnUntil = performance.now() + 1500;
