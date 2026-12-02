@@ -1105,9 +1105,9 @@ ctx.fillText("FEVER x3", W - 70, 160);
 }
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
-ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 44);
 ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.textAlign = "left";
+ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 44);
 if (wrapOn) {
 ctx.fillStyle = "#8be9fd";
 ctx.fillText("< WRAP >", 10, H - 10);
