@@ -1011,13 +1011,15 @@ ctx.fillRect(b.x, b.y, b.size, b.size);
 }
 }
 }
-ctx.shadowBlur = 0;
+ctx.shadowBlur = 6;
 for (const p of particles) {
 ctx.globalAlpha = Math.max(0, p.life);
 ctx.fillStyle = p.color || "#ff3860";
+        ctx.shadowColor = p.color || "#ff3860";
 ctx.fillRect(p.x, p.y, 4, 4);
 }
 ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
 for (const r of rings) {
 ctx.globalAlpha = Math.max(0, r.life);
 ctx.strokeStyle = "#ffe14d";
