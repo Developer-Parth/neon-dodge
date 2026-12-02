@@ -783,6 +783,8 @@ floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: 
 beep(720, 0.15, "sine");
 burst(b.x, PLAYER_Y, "#19e3ff");
 b.y = H + 999;
+sfx("levelup");
+
 } else if (shield) {
 shield = false;
 invulnUntil = performance.now() + 1500;
