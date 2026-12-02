@@ -948,14 +948,14 @@ ctx.stroke();
 const baseColor = PLAYER_COLORS[(level - 1) % PLAYER_COLORS.length];
 ctx.fillStyle = theme.trail;
 for (let i = 0; i < trail.length; i++) {
-ctx.globalAlpha = ((i + 1) / trail.length) * 0.25;
+ctx.globalAlpha = ((i + 1) / trail.length) * 0.35;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (fever) ctx.fillStyle = "#ffe14d";
 if (Date.now() < ghostUntil) ctx.fillStyle = "#e8f6ff";
 ctx.fillRect(trail[i], PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 ctx.globalAlpha = 1;
-ctx.shadowBlur = 12;
+ctx.shadowBlur = 16;
 ctx.fillStyle = combo >= 10 ? "#ff5a5a" : combo >= 5 ? "#7dff5a" : baseColor;
 if (fever) ctx.fillStyle = Math.floor(frame / 4) % 2 === 0 ? "#ffe14d" : "#ff5a5a";
 if (running) {
