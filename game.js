@@ -776,6 +776,7 @@ floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: 
 beep(500, 0.2, "sine");
 burst(b.x, PLAYER_Y, "#e8f6ff");
 b.y = H + 999;
+sfx("pickup");
 } else if (b.shieldItem) {
 shield = true;
 floaters.push({ x: Math.min(Math.max(b.x, 20), W - 60), y: PLAYER_Y - 70, text: "SHIELD!", life: 1 });
