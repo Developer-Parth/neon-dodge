@@ -1023,17 +1023,23 @@ ctx.globalAlpha = 1;
 for (const r of rings) {
 ctx.globalAlpha = Math.max(0, r.life);
 ctx.strokeStyle = "#ffe14d";
+ctx.shadowColor = "#ffe14d"
+ctx.shadowBlur = 8;
 ctx.beginPath();
 ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
 ctx.stroke();
 }
+ctx.shadowBlur = 0;
 ctx.globalAlpha = 1;
 for (const f of floaters) {
 ctx.globalAlpha = Math.max(0, f.life);
 ctx.fillStyle = "#8be9fd";
+ctx.shadowColor = "#8be9fd";
+ctx.shadowBlur = 6;
 ctx.font = "bold 16px sans-serif";
 ctx.fillText(f.text, f.x, f.y);
 }
+ctx.shadowBlur = 0;
 ctx.globalAlpha = 1;
 if (flash > 0) {
 ctx.fillStyle = "rgba(255, 56, 96, " + (flash * 0.35) + ")";
