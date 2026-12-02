@@ -15,4 +15,5 @@ orb-magnet.svg : magnet orb
 orb-bomb.svg : bomb orb
 orb-ghost.svg : ghost orb
 
-No third-party assets are used.
+Music: "Synthwave House Loop" by Fupi, CC0 1.0. https://opengameart.org/content/synthwave-house-loop
+Sound effects: Kenney "Sci-Fi Sounds" (forceField_000, laserRetro_001, explosionCrunch_000), CC0 1.0. https://opengameart.org/content/sci-fi-sounds

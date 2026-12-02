@@ -184,9 +184,12 @@ stars.push({ x: rand(0, W), y: rand(0, H), s: rand(0.5, 2), v: rand(0.2, 1) });
 }
 
 bestEl.textContent = best;
+const bgm = new Audio("assets/audio/synthwave-house-loop.ogg"); bgm.loop = true; bgm.volume = 0.3;
+function sfx(n) { if (muted) return; const a = new Audio("assets/audio/" + n + ".ogg"); a.volume = 0.5; a.play().catch(function () {}); }
 
 function startMusic() {
 stopMusic();
+if (!muted) { bgm.play().catch(function () {}); return; }
 musicTimer = setInterval(function () {
 if (muted || paused || !running || document.hidden || countdown > 0) return;
 const f = MUSIC[musicStep % MUSIC.length];
@@ -195,6 +198,7 @@ if (f > 0) beep(f, 0.12, "triangle", 0.025);
 }, Math.max(110, 220 - (level - 1) * 12));
 }
 function stopMusic() {
+bgm.pause();
 if (musicTimer) {
 clearInterval(musicTimer);
 musicTimer = null;
@@ -854,6 +858,7 @@ if (survMs > lastSurvMs) {
 lastSurvMs = survMs;
 score += 150;
 floaters.push({ x: W / 2 - 60, y: H / 2 - 110, text: "SURVIVED " + survMs * 30 + "s +150", life: 1.4 });
+sfx("pickup");
 beep(990, 0.15, "triangle");
 }
 scoreEl.textContent = score;
@@ -861,6 +866,7 @@ const m = Math.floor(score / 200);
 if (m > milestone) {
 milestone = m;
 beep(660, 0.1, "triangle");
+sfx("levelup");
 }
 if (running && Date.now() > nextRainAt) {
 rainUntil = Date.now() + 8000;
@@ -879,6 +885,7 @@ if (score > Number(localStorage.getItem("best_" + diffName) || 0)) localStorage.
 totalGames += 1;
 totalDodges += dodged;
 if (score > sessionBest) sessionBest = score;
+sfx("gameover");
 if (score > todayBest) { todayBest = score; localStorage.setItem("best_" + dayKey, todayBest); }
 localStorage.setItem("totalGames", String(totalGames));
 localStorage.setItem("totalDodges", String(totalDodges));
