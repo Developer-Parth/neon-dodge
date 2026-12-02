@@ -1,6 +1,6 @@
 var SPRITES={};["player","monster-chomper","monster-bat","monster-slime","orb-star","orb-shield","orb-gem","orb-spark","orb-hourglass","orb-magnet","orb-bomb","orb-ghost"].forEach(function(n){var im=new Image();im.src="assets/"+n+".svg";SPRITES[n]=im;});
 function spriteFor(b){if(b.bonus)return"orb-star";if(b.shieldItem)return"orb-shield";if(b.mega)return"orb-gem";if(b.doubleItem)return"orb-spark";if(b.slowItem)return"orb-hourglass";if(b.magnetItem)return"orb-magnet";if(b.bombItem)return"orb-bomb";if(b.ghostItem)return"orb-ghost";return b.color==="#ff3860"?"monster-chomper":b.color==="#ff9f1a"?"monster-bat":"monster-slime";}
-function drawSprite(n,x,y,w,h){var im=SPRITES[n];if(im&&im.complete&&im.naturalWidth>0){ctx.drawImage(im,x-4,y-4,w+8,h+8);return true;}return false;}
+function drawSprite(n,x,y,w,h,s){var im=SPRITES[n];if(im&&im.complete&&im.naturalWidth>0){s=s||1;var sw=w*s,sh=h*s;ctx.drawImage(im,x+(w-sw)/2,y+(h-sh)/2,sw,sh);return true;}return false;}
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("score");
@@ -1000,7 +1000,7 @@ ctx.fillRect(b.x, 0, b.size, 3);
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
-if (!drawSprite(spriteFor(b), b.x, b.y, b.size, b.size)) {
+if (!drawSprite(spriteFor(b), b.x, b.y, b.size, b.size, 1.5)) {
 if (b.bonus || b.shieldItem || b.mega || b.bombItem || b.ghostItem) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
@@ -1105,7 +1105,7 @@ ctx.fillText("FEVER x3", W - 70, 160);
 }
 ctx.textAlign = "right";
 ctx.fillText("Score " + score, W - 10, 20);
-ctx.fillText("Next level at " + level * 150 + " pts", W / 2 - 70, 20);
+ctx.fillText("Next level at " + level * 150 + " pts", 10, H - 30);
 ctx.fillText("Wave " + waves, W - 10, 40);
 ctx.textAlign = "left";
 if (wrapOn) {
