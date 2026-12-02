@@ -1,3 +1,6 @@
+var SPRITES={};["player","monster-chomper","monster-bat","monster-slime","orb-star","orb-shield","orb-gem","orb-spark","orb-hourglass","orb-magnet","orb-bomb","orb-ghost"].forEach(function(n){var im=new Image();im.src="assets/"+n+".svg";SPRITES[n]=im;});
+function spriteFor(b){if(b.bonus)return"orb-star";if(b.shieldItem)return"orb-shield";if(b.mega)return"orb-gem";if(b.doubleItem)return"orb-spark";if(b.slowItem)return"orb-hourglass";if(b.magnetItem)return"orb-magnet";if(b.bombItem)return"orb-bomb";if(b.ghostItem)return"orb-ghost";return b.color==="#ff3860"?"monster-chomper":b.color==="#ff9f1a"?"monster-bat":"monster-slime";}
+function drawSprite(n,x,y,w,h){var im=SPRITES[n];if(im&&im.complete&&im.naturalWidth>0){ctx.drawImage(im,x-4,y-4,w+8,h+8);return true;}return false;}
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("score");
@@ -251,6 +254,7 @@ startGame();
 }
 if (!running && (e.key === "r" || e.key === "R") && document.activeElement !== nameInput) {
 startGame();
+
 }
 });
 window.addEventListener("keyup", (e) => {
@@ -957,7 +961,7 @@ if (fever) ctx.fillStyle = Math.floor(frame / 4) % 2 === 0 ? "#ffe14d" : "#ff5a5
 if (running) {
 const blinkOff = performance.now() < invulnUntil && Math.floor(performance.now() / 120) % 2 === 0;
 if (!blinkOff) {
-ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
+if (!drawSprite("player", player.x + 1, PLAYER_Y - 22, 44, 44)) ctx.fillRect(player.x, PLAYER_Y, PLAYER_W, PLAYER_H);
 }
 if (shield) {
 ctx.strokeStyle = "#19e3ff";
@@ -996,12 +1000,14 @@ ctx.fillRect(b.x, 0, b.size, 3);
 for (const b of blocks) {
 ctx.shadowColor = b.color;
 ctx.fillStyle = b.color;
+if (!drawSprite(spriteFor(b), b.x, b.y, b.size, b.size)) {
 if (b.bonus || b.shieldItem || b.mega || b.bombItem || b.ghostItem) {
 ctx.beginPath();
 ctx.arc(b.x + b.size / 2, b.y + b.size / 2, b.size / 2, 0, Math.PI * 2);
 ctx.fill();
 } else {
 ctx.fillRect(b.x, b.y, b.size, b.size);
+}
 }
 }
 ctx.shadowBlur = 0;
