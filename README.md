@@ -36,3 +36,7 @@ then open http://127.0.0.1:8080/.
 - index.html - page, HUD, canvas, start overlay
 - style.css - neon styling
 - game.js - game loop, input, spawning, collision
+
+## Credits
+
+All sprite art is original work by Parth, released under CC0 1.0. See [CREDITS.md](CREDITS.md).
