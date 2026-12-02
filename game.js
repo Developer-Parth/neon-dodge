@@ -89,8 +89,7 @@ scores.sort(function (a, b2) {
 return b2.s - a.s;
 });
 scores = scores.slice(0, 10);
-localStorage.setItem("scores", JSON.stringify(scores));
-renderBoard();
+renderBoard();try { localStorage.setItem("scores", JSON.stringify(scores)); } catch (e) {}
 nameRow.style.display = "none";
 });
 renderBoard();
