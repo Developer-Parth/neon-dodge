@@ -37,6 +37,8 @@ then open http://127.0.0.1:8080/.
 - style.css - neon styling
 - game.js - game loop, input, spawning, collision
 - assets/audio - looping music and sound effects
+- CREDITS.md - asset licenses and sources
+
 
 ## Credits
 
